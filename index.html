@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social post format proposal</title>
-<meta name="claude:search" content="A client proposal comparing three Facebook post formats for a CPA firm's posts, shown with two upcoming posts and their air dates: a 4-image album, a 5-slide 4:5 carousel and a single square image. Each option shows real previews of both posts, its sizes and what it is best for, so the client can pick a standard. Deep green and white, clean brand layout.">
+<meta name="claude:search" content="A client proposal comparing three Facebook post formats for a CPA firm: a 4-image album, a 5-slide 4:5 carousel and a single square image, shown with two upcoming posts and their air dates. Viewers can open any image full size, pin comments to exact spots on the design, reply and resolve threads, or leave general comments. Deep green and white, clean brand layout, like a design review board.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1715);--ink:light-dark(#16211d,#e6eeeb);--mute:light-dark(#5b6b66,#9fb1ab);--line:light-dark(#dfe8e5,#24322e);--soft:light-dark(#edf5f3,#16221f);--g:#0d5743;--teal:#3eb298;--y:#fff56b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
@@ -44,25 +45,85 @@ img{display:block;max-width:100%}
 .day h3{margin-bottom:12px}
 .day h3 small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
 .alb{display:grid;gap:3px;background:var(--line);border:3px solid var(--line);border-radius:10px;overflow:hidden}
-.alb img{width:100%;height:100%;object-fit:cover}
-.alb.h{grid-template-columns:repeat(3,minmax(0,1fr))}.alb.h .big{grid-column:1/4;aspect-ratio:3/2}.alb.h img:not(.big){aspect-ratio:1}
+.pw{position:relative;margin:0;display:block;cursor:zoom-in;overflow:hidden}
+.pw img{width:100%;height:100%;object-fit:cover}
+.alb.h{grid-template-columns:repeat(3,minmax(0,1fr))}.alb.h .big{grid-column:1/4;aspect-ratio:3/2}.alb.h .pw:not(.big){aspect-ratio:1}
 .alb.v{grid-template-columns:2fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:1/1}.alb.v .big{grid-row:1/4}
 .car{position:relative}
 .track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;scrollbar-width:thin;padding-bottom:6px}
-.track img{flex:0 0 78%;scroll-snap-align:start;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.track .pw{flex:0 0 78%;scroll-snap-align:start;aspect-ratio:4/5;border-radius:8px;border:1px solid var(--line)}
 .nav{display:flex;gap:8px;align-items:center;margin-top:10px}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
 .nav button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .nav span{color:var(--mute);font-size:14px}
-.one img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.one .pw{aspect-ratio:1;border-radius:10px;border:1px solid var(--line)}
 @media(max-width:760px){.air,.pick,.sum,.pros,.days{grid-template-columns:minmax(0,1fr)}}
-.alb img,.track img,.one img{cursor:zoom-in}
 .hint{color:#cdeae2;font-size:14px;margin-top:10px}
-dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;margin:0}
+.hint a{color:#fff}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--y);color:#16211d;font:700 13px/22px "DM Sans",system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin.done{background:#c9d3d0}
+.pin.draft{background:var(--teal);color:#fff}
+.pin.hl{outline:3px solid var(--teal);outline-offset:2px}
+button.pin{cursor:pointer}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;background:#0b1512;color:#e6eeeb}
 dialog::backdrop{background:rgba(6,20,16,.92)}
-dialog figure{margin:0;width:100%;height:100%;display:grid;place-items:center;padding:56px 12px 24px}
-dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
-dialog button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#16211d;font:inherit;font-size:22px;cursor:pointer}
+.vw{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100%}
+.stage{display:flex;flex-direction:column;min-height:0}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.bar .t{flex:1;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.ib.x{background:#fff;color:#16211d}
+.cv{flex:1;min-height:0;display:grid;place-items:center;padding:4px 12px}
+.lbw{position:relative;line-height:0;cursor:crosshair;max-width:100%}
+#vi{display:block;max-width:100%;max-height:calc(100dvh - 120px);width:auto;height:auto;border-radius:6px}
+#vp .pin{pointer-events:auto;min-width:30px;height:30px;line-height:26px;border-radius:15px;font-size:14px}
+.vh{color:#9fb1ab;font-size:14px;text-align:center;padding:6px 12px 14px}
+.side{background:var(--bg);color:var(--ink);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sh span{color:var(--mute);font-size:14px;margin-left:8px;font-weight:400}
+.f{display:grid;gap:10px}
+.f label{font-size:14px;font-weight:500}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid light-dark(#c9d6d2,#2e403b);border-radius:10px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:88px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pri{background:var(--g);color:#fff;border:0;border-radius:99px;padding:0 22px;height:44px;font:inherit;font-weight:700;cursor:pointer;flex:none}
+.pri:disabled{opacity:.6;cursor:wait}
+.sec{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:0 18px;height:44px;font:inherit;cursor:pointer}
+.fa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute)}
+.err{color:light-dark(#b3261e,#ff8a80);font-size:14px}
+.th{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;background:var(--bg)}
+.th.done .body{opacity:.55}
+.th.hl{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row .pin{position:static;transform:none;flex:none;border-color:var(--bg);box-shadow:none}
+.body{flex:1;display:grid;gap:10px}
+.cm+.cm{padding-left:12px;border-left:2px solid var(--line)}
+.who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+.who span{color:var(--mute);font-size:13px}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;margin-left:-8px}
+.acts button{background:none;border:0;color:light-dark(#0d5743,#3eb298);font:inherit;font-size:14px;font-weight:500;padding:0 8px;min-height:40px;cursor:pointer}
+.rf{padding:4px 0 12px}
+.rf textarea{min-height:64px}
+.where{display:flex;gap:10px;align-items:center;background:var(--soft);border:0;border-radius:8px;padding:6px;margin-bottom:10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left;width:100%}
+.where img{width:44px;height:44px;object-fit:cover;border-radius:4px;flex:none}
+.wt{font-size:13px;color:var(--mute);margin-bottom:8px}
+.empty{color:var(--mute);font-size:15px}
+.cmts .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:24px;align-items:start}
+.cmts .lead2{color:var(--mute);font-size:17px;margin-top:12px;max-width:60ch}
+.cmts .f{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+#gl{display:grid;gap:12px}
+#gs{font-size:14px;color:var(--mute);margin-bottom:4px}
+@media(max-width:860px){
+ .vw{grid-template-columns:minmax(0,1fr);height:auto;min-height:100%}
+ dialog{overflow-y:auto}
+ .bar{position:sticky;top:0;background:#0b1512;z-index:2}
+ #vi{max-height:62dvh}
+ .side{border-radius:16px 16px 0 0;overflow:visible}
+ .cmts .grid{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:600px){
  .band{padding-block:32px}
  .pick{margin-top:28px}
@@ -73,7 +134,7 @@ dialog button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-r
  .pick .letter{width:28px;height:28px;font-size:15px}
  .letter{width:30px;height:30px;font-size:15px}
  .track{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
- .track img{flex-basis:84%}
+ .track .pw{flex-basis:84%}
  .days{gap:32px}
  .spec span{font-size:13px;padding:5px 12px}
 }
@@ -85,7 +146,7 @@ dialog button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-r
 <h1>Three ways to format your social posts</h1>
 <p class="lead">The same content and brand in three formats, shown with the two posts below. The format you choose becomes the standard for upcoming posts.</p>
 <div class="air"><div><b>Wednesday, Dec 16, 2026</b><span>Your business has grown. Have your accounting needs changed?</span></div><div><b>Friday, Dec 18, 2026</b><span>Looking for a CPA who understands your HOA?</span></div></div>
-<p class="hint">Tap any image to see it full size.</p>
+<p class="hint">Tap any image to see it full size and comment right on the design. Or leave a <a href="#comments">general comment</a>.</p>
 <nav class="pick">
  <a href="#album"><div class="ic" aria-hidden="true"><i style="flex:2"></i><span style="flex:1;display:grid;gap:4px"><i></i><i></i><i></i></span></div><div class="oh"><span class="letter">A</span><b>Photo album</b></div><span>4 images · one large + three squares</span></a>
  <a href="#carousel"><div class="ic" aria-hidden="true"><i style="flex:4"></i><i style="flex:4"></i><i style="flex:4;opacity:.6"></i><i style="flex:2;opacity:.35"></i></div><div class="oh"><span class="letter">B</span><b>Carousel 4:5</b></div><span>5 vertical slides · one point per slide</span></a>
@@ -101,8 +162,8 @@ dialog button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-r
  </div>
  <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div>
  <div class="days">
-  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><img class="big" src="img/WED_01.jpg" alt="Wednesday album cover: Your business has grown"><img src="img/WED_02.jpg" alt="Wednesday image 2"><img src="img/WED_03.jpg" alt="Wednesday image 3"><img src="img/WED_04.jpg" alt="Wednesday image 4"></div></div>
-  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><img class="big" src="img/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"><img src="img/FRI_02.jpg" alt="Friday image 2"><img src="img/FRI_03.jpg" alt="Friday image 3"><img src="img/FRI_04.jpg" alt="Friday image 4"></div></div>
+  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><figure class="pw" data-k="WED_01"><img src="img/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure></figure><figure class="pw" data-k="WED_02"><img src="img/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
+  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><figure class="pw" data-k="FRI_01"><img src="img/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure></figure><figure class="pw" data-k="FRI_02"><img src="img/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
  </div>
 </div></section>
 
@@ -127,33 +188,227 @@ dialog button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-r
  </div>
  <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div>
  <div class="days">
-  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><img src="img/WED_1x1.jpg" alt="Wednesday single square post"></div>
-  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><img src="img/FRI_1x1.jpg" alt="Friday single square post"></div>
+  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img src="img/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
+  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
  </div>
 </div></section>
 
 
-<dialog id="lb" aria-label="Image preview"><button type="button" aria-label="Close">×</button><figure><img alt=""></figure></dialog>
+<section class="band opt cmts" id="comments"><div class="in">
+ <h2>Comments</h2>
+ <p class="lead2">Leave a general note here, or tap any image above to pin a comment to an exact spot on the design.</p>
+ <div class="grid">
+  <form class="f" id="gf">
+   <label for="gn">Your name</label><input id="gn" maxlength="60" autocomplete="name" placeholder="e.g. Thy">
+   <label for="gt">About</label>
+   <select id="gt"><option value="general">General</option><option value="A">Option A · Photo album</option><option value="B">Option B · Carousel 4:5</option><option value="C">Option C · Single image 1:1</option></select>
+   <label for="gx">Comment</label><textarea id="gx" maxlength="2000" required placeholder="Your feedback"></textarea>
+   <div class="fa"><button type="submit" class="pri">Post comment</button><p class="err" aria-live="polite"></p></div>
+  </form>
+  <div><p id="gs" aria-live="polite">Loading comments…</p><div id="gl"></div></div>
+ </div>
+</div></section>
+
+<dialog id="lb" aria-label="Image and comments">
+ <div class="vw">
+  <div class="stage">
+   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
+   <div class="cv"><div class="lbw" id="vw"><img id="vi" alt=""><div class="pins" id="vp"></div></div></div>
+   <p class="vh" id="vh">Tap anywhere on the design to pin a comment there.</p>
+  </div>
+  <aside class="side">
+   <div class="sh"><h3>Comments<span id="vc"></span></h3><button type="button" class="pri" id="vadd">Add comment</button></div>
+   <form class="f" id="vf" hidden>
+    <p class="note" id="vfn"></p>
+    <input id="vn" maxlength="60" autocomplete="name" placeholder="Your name" aria-label="Your name">
+    <textarea id="vx2" maxlength="2000" required placeholder="Your comment" aria-label="Comment"></textarea>
+    <div class="fa"><button type="submit" class="pri">Post</button><button type="button" class="sec" id="vcancel">Cancel</button><p class="err" aria-live="polite"></p></div>
+   </form>
+   <div id="vl" style="display:grid;gap:12px"></div>
+  </aside>
+ </div>
+</dialog>
+
 <script>
 {
- document.querySelectorAll('.car').forEach(c=>{
-  const d=c.dataset.d;
-  const t=c.querySelector('.track');
-  t.innerHTML=[1,2,3,4,5].map(i=>`<img src="img/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy">`).join('');
-  const nav=document.createElement('div');nav.className='nav';
-  nav.innerHTML='<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button><span>1 / 5</span>';
+ // Paste the Google Apps Script web app URL here. Empty = preview mode (comments stay in this browser only).
+ const API = 'https://script.google.com/macros/s/AKfycbwiT2ubrHFWljyqWKuTPnxsuuFkw9I1UkzisHYKiMeWrd82aVzgq3YowDqOOIbdaa05bA/exec';
+ const PAGE = 'thy-nguyen-cpa-2026-12-14';
+
+ const $ = s => document.querySelector(s);
+ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let ls = null; try { ls = window.localStorage } catch (_) {}
+ const getName = () => { try { return ls?.getItem('cName') || '' } catch (_) { return '' } };
+ const setName = v => { try { if (v) ls?.setItem('cName', v) } catch (_) {} };
+
+ // carousels
+ document.querySelectorAll('.car').forEach(c => {
+  const d = c.dataset.d, t = c.querySelector('.track');
+  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
+  const nav = document.createElement('div'); nav.className = 'nav';
+  nav.innerHTML = '<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button><span>1 / 5</span>';
   c.appendChild(nav);
-  const imgs=[...t.children],lab=nav.querySelector('span');
-  let cur=0;
-  const go=n=>{cur=Math.max(0,Math.min(4,n));t.scrollTo({left:imgs[cur].offsetLeft-imgs[0].offsetLeft})};
-  const [p,n]=nav.querySelectorAll('button');
-  p.addEventListener('click',()=>go(cur-1));n.addEventListener('click',()=>go(cur+1));
-  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
-  t.addEventListener('scroll',()=>{const w=imgs[1].offsetLeft-imgs[0].offsetLeft;cur=Math.round(t.scrollLeft/w);lab.textContent=(cur+1)+' / 5'},{passive:true});
+  const items = [...t.children], lab = nav.querySelector('span');
+  let cur = 0;
+  const go = n => { cur = Math.max(0, Math.min(4, n)); t.scrollTo({ left: items[cur].offsetLeft - items[0].offsetLeft }) };
+  const [p, n] = nav.querySelectorAll('button');
+  p.addEventListener('click', () => go(cur - 1)); n.addEventListener('click', () => go(cur + 1));
+  t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1) } });
+  t.addEventListener('scroll', () => { const w = items[1].offsetLeft - items[0].offsetLeft; cur = Math.round(t.scrollLeft / w); lab.textContent = (cur + 1) + ' / 5' }, { passive: true });
  });
- const lb=document.getElementById("lb"),li=lb.querySelector("img");
- document.addEventListener("click",e=>{const im=e.target.closest(".alb img,.track img,.one img");if(!im)return;li.src=im.src;li.alt=im.alt;try{lb.showModal()}catch(_){}});
- lb.addEventListener("click",()=>lb.close());
+
+ const ALL = [...document.querySelectorAll('.pw')];
+ ALL.forEach(f => f.insertAdjacentHTML('beforeend', '<div class="pins" aria-hidden="true"></div>'));
+ const KEYS = new Set(ALL.map(f => f.dataset.k));
+ const DAY = { WED: 'Wednesday', FRI: 'Friday' };
+ const label = k => { const [d, a, b] = k.split('_'); if (a === '1x1') return DAY[d] + ' · single image'; if (a === '4x5') return DAY[d] + ' · carousel slide ' + Number(b); return DAY[d] + ' · album image ' + Number(a) };
+ const TOPIC = { general: 'General', A: 'Option A · Photo album', B: 'Option B · Carousel 4:5', C: 'Option C · Single image 1:1' };
+
+ // data
+ let data = [];
+ const MOCK = 'cMock_' + PAGE; let mem = [];
+ const num = v => (v === '' || v == null || isNaN(+v)) ? null : Math.min(100, Math.max(0, +v));
+ const norm = a => (Array.isArray(a) ? a : []).map(c => ({ id: String(c.id), created: String(c.created), target: String(c.target || 'general'), x: num(c.x), y: num(c.y), parent: String(c.parent || ''), name: String(c.name || 'Guest'), text: String(c.text || ''), resolved: c.resolved === true || c.resolved === 'TRUE' }));
+ async function api(body) {
+  if (!API) {
+   let a = mem; try { const v = ls?.getItem(MOCK); if (v) a = JSON.parse(v) } catch (_) {}
+   if (body?.action === 'add') a.push({ id: Math.random().toString(36).slice(2, 10), created: new Date().toISOString(), target: body.target, x: body.x, y: body.y, parent: body.parent || '', name: body.name || 'Guest', text: body.text, resolved: false });
+   if (body?.action === 'resolve') { const c = a.find(c => c.id === body.id); if (c) c.resolved = body.resolved }
+   mem = a; try { ls?.setItem(MOCK, JSON.stringify(a)) } catch (_) {}
+   return a;
+  }
+  const r = body ? await fetch(API, { method: 'POST', body: JSON.stringify({ ...body, page: PAGE }) }) : await fetch(API + '?page=' + encodeURIComponent(PAGE));
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'failed');
+  return j.comments;
+ }
+ const byTime = (a, b) => new Date(a.created) - new Date(b.created);
+ const tops = () => data.filter(c => !c.parent);
+ const kids = id => data.filter(c => c.parent === id).sort(byTime);
+ const pinsFor = k => tops().filter(c => c.target === k && c.x != null && c.y != null).sort(byTime);
+ const pinNo = c => pinsFor(c.target).indexOf(c) + 1;
+ const when = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) };
+
+ const pinHtml = (c, tag = 'span') => `<${tag} class="pin${c.resolved ? ' done' : ''}" style="left:${c.x}%;top:${c.y}%" data-pin="${esc(c.id)}"${tag === 'button' ? ` type="button" aria-label="Comment ${pinNo(c)}"` : ''}>${pinNo(c)}</${tag}>`;
+ const one = c => `<div class="cm"><p class="who"><b>${esc(c.name)}</b><span>${esc(when(c.created))}</span></p><p class="tx">${esc(c.text)}</p></div>`;
+ function where(c) {
+  if (KEYS.has(c.target)) { const n = c.x != null ? pinNo(c) : 0; return `<button type="button" class="where" data-open="${esc(c.target)}" data-id="${esc(c.id)}"><img src="img/${esc(c.target)}.jpg" alt=""><span>${esc(label(c.target))}${n ? ' · pin ' + n : ''}</span></button>` }
+  return `<p class="wt">${esc(TOPIC[c.target] || 'General')}</p>`;
+ }
+ function thread(c, inList) {
+  const n = c.x != null && KEYS.has(c.target) ? pinNo(c) : 0, id = esc(c.id);
+  return `<article class="th${c.resolved ? ' done' : ''}" data-th="${id}">${inList ? where(c) : ''}
+   <div class="row">${n && !inList ? `<button type="button" class="pin" data-go="${id}" aria-label="Show pin ${n}">${n}</button>` : ''}<div class="body">${one(c)}${kids(c.id).map(one).join('')}</div></div>
+   <div class="acts"><button type="button" data-reply="${id}">Reply</button><button type="button" data-res="${id}" data-v="${c.resolved ? '0' : '1'}">${c.resolved ? 'Reopen' : 'Mark resolved'}</button></div>
+   <form class="f rf" data-parent="${id}" hidden><input class="rn" maxlength="60" placeholder="Your name" aria-label="Your name"><textarea maxlength="2000" required placeholder="Write a reply" aria-label="Reply"></textarea><div class="fa"><button type="submit" class="pri">Reply</button><button type="button" class="sec" data-cancel>Cancel</button><p class="err" aria-live="polite"></p></div></form>
+  </article>`;
+ }
+
+ // render
+ const gl = $('#gl'), gs = $('#gs');
+ function renderThumbs() { ALL.forEach(f => { f.querySelector('.pins').innerHTML = pinsFor(f.dataset.k).filter(c => !c.resolved).map(c => pinHtml(c)).join('') }) }
+ function renderList() {
+  const list = tops().sort((a, b) => byTime(b, a));
+  const open = list.filter(c => !c.resolved).length;
+  gs.textContent = (list.length ? `${list.length} comment${list.length > 1 ? 's' : ''} · ${open} open` : 'No comments yet') + (API ? '' : '. Preview mode: comments are saved in this browser only.');
+  gl.innerHTML = list.map(c => thread(c, true)).join('');
+ }
+ const lb = $('#lb'), vi = $('#vi'), vp = $('#vp'), vl = $('#vl'), vf = $('#vf'), vh = $('#vh');
+ let cur = -1, draft = null;
+ function renderViewer() {
+  if (cur < 0) return;
+  const k = ALL[cur].dataset.k;
+  vp.innerHTML = pinsFor(k).map(c => pinHtml(c, 'button')).join('') + (draft ? `<span class="pin draft" style="left:${draft.x}%;top:${draft.y}%">+</span>` : '');
+  const list = tops().filter(c => c.target === k).sort(byTime);
+  $('#vc').textContent = list.length ? String(list.length) : '';
+  vl.innerHTML = list.length ? list.map(c => thread(c, false)).join('') : '<p class="empty">No comments on this image yet.</p>';
+ }
+ function renderAll() { renderThumbs(); renderList(); renderViewer() }
+
+ async function refresh() {
+  try { data = norm(await api()); renderAll() }
+  catch (_) { gs.textContent = 'Comments could not be loaded. Check your connection and reload the page.' }
+ }
+
+ // viewer
+ function flash(id) {
+  document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
+  const th = vl.querySelector(`[data-th="${CSS.escape(id)}"]`), pn = vp.querySelector(`[data-pin="${CSS.escape(id)}"]`);
+  th?.classList.add('hl'); pn?.classList.add('hl');
+  th?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+ }
+ function startAdd(pt) {
+  draft = pt || draft; vf.hidden = false; $('#vadd').hidden = true;
+  $('#vn').value = $('#vn').value || getName();
+  $('#vfn').textContent = draft ? 'Pinned to the spot you tapped. Tap the image again to move it.' : 'Tap the design to pin this comment to a spot (optional).';
+  renderViewer(); $('#vx2').focus({ preventScroll: true });
+ }
+ function stopAdd() { draft = null; vf.hidden = true; vf.querySelector('.err').textContent = ''; $('#vx2').value = ''; $('#vadd').hidden = false }
+ function open(i, focusId) {
+  cur = (i + ALL.length) % ALL.length;
+  const im = ALL[cur].querySelector('img');
+  vi.src = im.currentSrc || im.src; vi.alt = im.alt; $('#vt').textContent = label(ALL[cur].dataset.k);
+  stopAdd(); renderViewer();
+  if (!lb.open) { try { lb.showModal() } catch (_) {} }
+  if (focusId) flash(focusId);
+ }
+ $('#vprev').addEventListener('click', () => open(cur - 1));
+ $('#vnext').addEventListener('click', () => open(cur + 1));
+ $('#vx').addEventListener('click', () => lb.close());
+ $('#vadd').addEventListener('click', () => startAdd());
+ $('#vcancel').addEventListener('click', () => { stopAdd(); renderViewer() });
+ lb.addEventListener('close', () => { stopAdd(); cur = -1 });
+ lb.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select')) return; if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1) });
+ $('#vw').addEventListener('click', e => {
+  const p = e.target.closest('[data-pin]'); if (p) { flash(p.dataset.pin); return }
+  const r = vi.getBoundingClientRect(); if (!r.width) return;
+  const x = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) * 10) / 10;
+  const y = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)) * 10) / 10;
+  startAdd({ x, y });
+ });
+
+ // posting
+ async function post(form, body) {
+  const btn = form.querySelector('[type=submit]'), err = form.querySelector('.err');
+  btn.disabled = true; err.textContent = '';
+  try { data = norm(await api(body)); return true }
+  catch (_) { err.textContent = 'Could not post. Please try again.'; return false }
+  finally { btn.disabled = false }
+ }
+ vf.addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('#vx2').value.trim(); if (!text) return;
+  const name = $('#vn').value.trim(); setName(name);
+  if (await post(vf, { action: 'add', target: ALL[cur].dataset.k, x: draft?.x ?? '', y: draft?.y ?? '', name, text })) { stopAdd(); renderAll() }
+ });
+ $('#gf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('#gx').value.trim(); if (!text) return;
+  const name = $('#gn').value.trim(); setName(name);
+  if (await post($('#gf'), { action: 'add', target: $('#gt').value, name, text })) { $('#gx').value = ''; renderAll() }
+ });
+ document.addEventListener('submit', async e => {
+  const f = e.target.closest('.rf'); if (!f) return;
+  e.preventDefault();
+  const text = f.querySelector('textarea').value.trim(); if (!text) return;
+  const name = f.querySelector('.rn').value.trim(); setName(name);
+  if (await post(f, { action: 'add', target: 'reply', parent: f.dataset.parent, name, text })) renderAll();
+ });
+ document.addEventListener('click', async e => {
+  const t = e.target;
+  const fig = t.closest('.pw'); if (fig) { open(ALL.indexOf(fig)); return }
+  const rp = t.closest('[data-reply]');
+  if (rp) { const f = rp.closest('.th').querySelector('.rf'); f.hidden = false; f.querySelector('.rn').value = f.querySelector('.rn').value || getName(); f.querySelector('textarea').focus(); return }
+  const cc = t.closest('[data-cancel]'); if (cc) { cc.closest('.rf').hidden = true; return }
+  const rs = t.closest('[data-res]');
+  if (rs) { rs.disabled = true; try { data = norm(await api({ action: 'resolve', id: rs.dataset.res, resolved: rs.dataset.v === '1' })); renderAll() } catch (_) { rs.disabled = false; rs.textContent = 'Try again' } return }
+  const go = t.closest('[data-go]'); if (go) { flash(go.dataset.go); return }
+  const op = t.closest('[data-open]'); if (op) { const i = ALL.findIndex(f => f.dataset.k === op.dataset.open); if (i >= 0) open(i, op.dataset.id) }
+ });
+
+ $('#gn').value = getName();
+ refresh();
+ setInterval(() => { if (document.hidden || document.activeElement?.matches('input,textarea,select') || document.querySelector('.rf:not([hidden])') || draft) return; refresh() }, 30000);
 }
 </script>
 </body></html>
