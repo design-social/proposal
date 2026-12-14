@@ -46,7 +46,7 @@ img{display:block;max-width:100%}
 .day h3 small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
 .alb{display:grid;gap:3px;background:var(--line);border:3px solid var(--line);border-radius:10px;overflow:hidden}
 .pw{position:relative;margin:0;display:block;cursor:zoom-in;overflow:hidden}
-.pw img{width:100%;height:100%;object-fit:cover}
+.pw img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 .alb.h{grid-template-columns:repeat(3,minmax(0,1fr))}.alb.h .big{grid-column:1/4;aspect-ratio:3/2}.alb.h .pw:not(.big){aspect-ratio:1}
 .alb.v{grid-template-columns:2fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:1/1}.alb.v .big{grid-row:1/4}
 .car{position:relative}
@@ -61,27 +61,56 @@ img{display:block;max-width:100%}
 .hint{color:#cdeae2;font-size:14px;margin-top:10px}
 .hint a{color:#fff}
 .pins{position:absolute;inset:0;pointer-events:none}
-.pin{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--y);color:#16211d;font:700 13px/22px "DM Sans",system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin{position:absolute;transform:translate(0,-100%);transform-origin:0 100%;min-width:26px;height:26px;padding:0 7px;border-radius:13px 13px 13px 3px;background:var(--y);color:#16211d;font:700 13px/22px "DM Sans",system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin.done{background:#c9d3d0}
-.pin.draft{background:var(--teal);color:#fff}
-.pin.hl{outline:3px solid var(--teal);outline-offset:2px}
+.pin.pend{opacity:.7}
+.pin.draft,.pin.on{background:var(--teal);color:#fff;z-index:2}
 button.pin{cursor:pointer}
+.pin.st{position:static;transform:none;flex:none;border-color:transparent;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){.pin.new{animation:pop .2s ease-out}.bub{animation:fade .14s ease-out}}
+@keyframes pop{from{transform:translate(0,-100%) scale(.3)}to{transform:translate(0,-100%) scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;background:#0b1512;color:#e6eeeb}
 dialog::backdrop{background:rgba(6,20,16,.92)}
-.vw{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100%}
+.vw{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100%}
 .stage{display:flex;flex-direction:column;min-height:0}
 .bar{display:flex;align-items:center;gap:8px;padding:10px 12px}
 .bar .t{flex:1;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:22px;line-height:1;cursor:pointer;flex:none}
 .ib.x{background:#fff;color:#16211d}
-.cv{flex:1;min-height:0;display:grid;place-items:center;padding:4px 12px}
-.lbw{position:relative;line-height:0;cursor:crosshair;max-width:100%}
-#vi{display:block;max-width:100%;max-height:calc(100dvh - 120px);width:auto;height:auto;border-radius:6px}
-#vp .pin{pointer-events:auto;min-width:30px;height:30px;line-height:26px;border-radius:15px;font-size:14px}
+.cv{flex:1;min-height:0;display:grid;place-items:center;padding:4px 16px}
+.lbw{position:relative;line-height:0;max-width:100%;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 25V12a9 9 0 0 1 9-9h4a9 9 0 0 1 0 18H8z' fill='%23fff56b' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 3 25,crosshair}
+#vi{display:block;max-width:100%;max-height:calc(100dvh - 116px);width:auto;height:auto;border-radius:6px;user-select:none;-webkit-user-drag:none}
+#vp .pin{pointer-events:auto;min-width:30px;height:30px;line-height:26px;border-radius:15px 15px 15px 3px;font-size:14px}
 .vh{color:#9fb1ab;font-size:14px;text-align:center;padding:6px 12px 14px}
-.side{background:var(--bg);color:var(--ink);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
-.sh{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sh span{color:var(--mute);font-size:14px;margin-left:8px;font-weight:400}
+.side{background:var(--bg);color:var(--ink);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.side h3 span{color:var(--mute);font-size:14px;margin-left:8px;font-weight:400}
+.lk{background:none;border:0;padding:0;color:light-dark(#0d5743,#3eb298);font:inherit;font-weight:500;cursor:pointer;text-decoration:underline}
+.it{display:flex;gap:10px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.it:hover{border-color:var(--teal)}
+.it.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.it.done{opacity:.6}
+.it .b2{display:grid;gap:2px;flex:1}
+.it small{color:var(--mute);font-size:13px}
+.it .tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bub{position:fixed;z-index:5;width:320px;max-width:calc(100vw - 24px);background:var(--bg);color:var(--ink);border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.4);padding:12px}
+.bub.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:auto;max-width:none;border-radius:18px 18px 0 0;max-height:72dvh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.bh{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.bt{flex:1;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;height:34px;padding:0 12px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;flex:none}
+.bi.x{width:34px;padding:0;font-size:20px;border:0}
+.bi.rs[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.bi.del{color:light-dark(#b3261e,#ff8a80)}
+.msgs{display:grid;gap:10px;max-height:40vh;overflow:auto;margin-bottom:10px}
+.cin{display:flex;align-items:flex-end;gap:8px;border:1px solid light-dark(#c9d6d2,#2e403b);border-radius:12px;padding:5px 5px 5px 12px;background:var(--bg)}
+.cin:focus-within{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.cin textarea{border:0;padding:8px 0;line-height:1.4;min-height:0;height:40px;resize:none;max-height:160px;background:transparent;outline:none;border-radius:0}
+.cin textarea:focus-visible{outline:none}
+.snd{width:36px;height:36px;border-radius:50%;border:0;background:var(--g);color:#fff;font:700 18px/1 "DM Sans",sans-serif;cursor:pointer;flex:none}
+.snd:disabled{background:var(--line);color:var(--mute);cursor:default}
+.bn{margin-bottom:8px;padding:8px 12px}
+.kh{font-size:13px;color:var(--mute);margin-top:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16211d;color:#fff;padding:12px 18px;border-radius:12px;z-index:10;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.35);max-width:calc(100vw - 32px)}
 .f{display:grid;gap:10px}
 .f label{font-size:14px;font-weight:500}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid light-dark(#c9d6d2,#2e403b);border-radius:10px;padding:10px 12px;width:100%}
@@ -95,16 +124,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .err{color:light-dark(#b3261e,#ff8a80);font-size:14px}
 .th{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;background:var(--bg)}
 .th.done .body{opacity:.55}
-.th.hl{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
-.row{display:flex;gap:10px;align-items:flex-start}
-.row .pin{position:static;transform:none;flex:none;border-color:var(--bg);box-shadow:none}
-.body{flex:1;display:grid;gap:10px}
+.body{display:grid;gap:10px}
 .cm+.cm{padding-left:12px;border-left:2px solid var(--line)}
 .who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
 .who span{color:var(--mute);font-size:13px}
 .tx{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin-top:2px}
 .acts{display:flex;flex-wrap:wrap;margin-left:-8px}
 .acts button{background:none;border:0;color:light-dark(#0d5743,#3eb298);font:inherit;font-size:14px;font-weight:500;padding:0 8px;min-height:40px;cursor:pointer}
+.acts button.del{color:light-dark(#b3261e,#ff8a80)}
 .rf{padding:4px 0 12px}
 .rf textarea{min-height:64px}
 .where{display:flex;gap:10px;align-items:center;background:var(--soft);border:0;border-radius:8px;padding:6px;margin-bottom:10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left;width:100%}
@@ -114,6 +141,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .cmts .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:24px;align-items:start}
 .cmts .lead2{color:var(--mute);font-size:17px;margin-top:12px;max-width:60ch}
 .cmts .f{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+#of{margin-top:16px}
 #gl{display:grid;gap:12px}
 #gs{font-size:14px;color:var(--mute);margin-bottom:4px}
 @media(max-width:860px){
@@ -121,7 +149,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  dialog{overflow-y:auto}
  .bar{position:sticky;top:0;background:#0b1512;z-index:2}
  #vi{max-height:62dvh}
- .side{border-radius:16px 16px 0 0;overflow:visible}
+ .side{border-radius:16px 16px 0 0;overflow:visible;padding-bottom:40px}
  .cmts .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
@@ -162,8 +190,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div>
  <div class="days">
-  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><figure class="pw" data-k="WED_01"><img src="img/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure></figure><figure class="pw" data-k="WED_02"><img src="img/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
-  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><figure class="pw" data-k="FRI_01"><img src="img/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure></figure><figure class="pw" data-k="FRI_02"><img src="img/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
+  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img src="img/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img src="img/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
+  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
  </div>
 </div></section>
 
@@ -196,15 +224,22 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
 <section class="band opt cmts" id="comments"><div class="in">
  <h2>Comments</h2>
- <p class="lead2">Leave a general note here, or tap any image above to pin a comment to an exact spot on the design.</p>
+ <p class="lead2">Leave a general note here, or open any image above and click right on the design to pin a comment to that spot.</p>
  <div class="grid">
-  <form class="f" id="gf">
-   <label for="gn">Your name</label><input id="gn" maxlength="60" autocomplete="name" placeholder="e.g. Thy">
-   <label for="gt">About</label>
-   <select id="gt"><option value="general">General</option><option value="A">Option A · Photo album</option><option value="B">Option B · Carousel 4:5</option><option value="C">Option C · Single image 1:1</option></select>
-   <label for="gx">Comment</label><textarea id="gx" maxlength="2000" required placeholder="Your feedback"></textarea>
-   <div class="fa"><button type="submit" class="pri">Post comment</button><p class="err" aria-live="polite"></p></div>
-  </form>
+  <div>
+   <form class="f" id="gf">
+    <label for="gn">Your name</label><input id="gn" maxlength="60" autocomplete="name" placeholder="e.g. Thy">
+    <label for="gt">About</label>
+    <select id="gt"><option value="general">General</option><option value="A">Option A · Photo album</option><option value="B">Option B · Carousel 4:5</option><option value="C">Option C · Single image 1:1</option></select>
+    <label for="gx">Comment</label><textarea id="gx" maxlength="2000" required placeholder="Your feedback"></textarea>
+    <div class="fa"><button type="submit" class="pri">Post comment</button></div>
+   </form>
+   <form class="f" id="of" hidden>
+    <label for="okey">Owner key</label><input id="okey" type="password" autocomplete="off">
+    <div class="fa"><button type="submit" class="pri">Turn on owner mode</button><button type="button" class="sec" id="ooff">Turn off</button></div>
+    <p class="note" id="ost">Owner mode shows Delete on every comment, on this device only.</p>
+   </form>
+  </div>
   <div><p id="gs" aria-live="polite">Loading comments…</p><div id="gl"></div></div>
  </div>
 </div></section>
@@ -213,33 +248,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  <div class="vw">
   <div class="stage">
    <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
-   <div class="cv"><div class="lbw" id="vw"><img id="vi" alt=""><div class="pins" id="vp"></div></div></div>
-   <p class="vh" id="vh">Tap anywhere on the design to pin a comment there.</p>
+   <div class="cv"><div class="lbw" id="vw"><img id="vi" alt="" draggable="false"><div class="pins" id="vp"></div></div></div>
+   <p class="vh" id="vh">Click anywhere on the design to leave a comment.</p>
   </div>
   <aside class="side">
-   <div class="sh"><h3>Comments<span id="vc"></span></h3><button type="button" class="pri" id="vadd">Add comment</button></div>
-   <form class="f" id="vf" hidden>
-    <p class="note" id="vfn"></p>
-    <input id="vn" maxlength="60" autocomplete="name" placeholder="Your name" aria-label="Your name">
-    <textarea id="vx2" maxlength="2000" required placeholder="Your comment" aria-label="Comment"></textarea>
-    <div class="fa"><button type="submit" class="pri">Post</button><button type="button" class="sec" id="vcancel">Cancel</button><p class="err" aria-live="polite"></p></div>
-   </form>
-   <div id="vl" style="display:grid;gap:12px"></div>
+   <h3>Comments<span id="vc"></span></h3>
+   <p class="note" id="vme"></p>
+   <div id="vl" style="display:grid;gap:10px"></div>
   </aside>
  </div>
+ <div class="bub" id="bub" hidden role="dialog" aria-label="Comment"></div>
 </dialog>
+<div id="toast" role="status" hidden></div>
 
 <script>
 {
- // Paste the Google Apps Script web app URL here. Empty = preview mode (comments stay in this browser only).
  const API = 'https://script.google.com/macros/s/AKfycbwiT2ubrHFWljyqWKuTPnxsuuFkw9I1UkzisHYKiMeWrd82aVzgq3YowDqOOIbdaa05bA/exec';
  const PAGE = 'thy-nguyen-cpa-2026-12-14';
 
  const $ = s => document.querySelector(s);
  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let ls = null; try { ls = window.localStorage } catch (_) {}
- const getName = () => { try { return ls?.getItem('cName') || '' } catch (_) { return '' } };
- const setName = v => { try { if (v) ls?.setItem('cName', v) } catch (_) {} };
+ const mem = {};
+ const get = k => { try { return ls ? (ls.getItem(k) || '') : (mem[k] || '') } catch (_) { return mem[k] || '' } };
+ const put = (k, v) => { mem[k] = v; try { v ? ls?.setItem(k, v) : ls?.removeItem(k) } catch (_) {} };
+ const getName = () => get('cName');
+ const touch = matchMedia('(hover: none)').matches;
 
  // carousels
  document.querySelectorAll('.car').forEach(c => {
@@ -264,151 +298,237 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const label = k => { const [d, a, b] = k.split('_'); if (a === '1x1') return DAY[d] + ' · single image'; if (a === '4x5') return DAY[d] + ' · carousel slide ' + Number(b); return DAY[d] + ' · album image ' + Number(a) };
  const TOPIC = { general: 'General', A: 'Option A · Photo album', B: 'Option B · Carousel 4:5', C: 'Option C · Single image 1:1' };
 
- // data
- let data = [];
- const MOCK = 'cMock_' + PAGE; let mem = [];
+ // ---- data: server list + optimistic changes ----
+ let server = [], pend = [], resOv = {}, delOv = new Set(), D = [], loaded = false;
  const num = v => (v === '' || v == null || isNaN(+v)) ? null : Math.min(100, Math.max(0, +v));
  const norm = a => (Array.isArray(a) ? a : []).map(c => ({ id: String(c.id), created: String(c.created), target: String(c.target || 'general'), x: num(c.x), y: num(c.y), parent: String(c.parent || ''), name: String(c.name || 'Guest'), text: String(c.text || ''), resolved: c.resolved === true || c.resolved === 'TRUE' }));
+ const derive = () => { D = server.filter(c => !delOv.has(c.id) && !delOv.has(c.parent)).map(c => c.id in resOv ? { ...c, resolved: resOv[c.id] } : c).concat(pend) };
  async function api(body) {
-  if (!API) {
-   let a = mem; try { const v = ls?.getItem(MOCK); if (v) a = JSON.parse(v) } catch (_) {}
-   if (body?.action === 'add') a.push({ id: Math.random().toString(36).slice(2, 10), created: new Date().toISOString(), target: body.target, x: body.x, y: body.y, parent: body.parent || '', name: body.name || 'Guest', text: body.text, resolved: false });
-   if (body?.action === 'resolve') { const c = a.find(c => c.id === body.id); if (c) c.resolved = body.resolved }
-   mem = a; try { ls?.setItem(MOCK, JSON.stringify(a)) } catch (_) {}
-   return a;
-  }
   const r = body ? await fetch(API, { method: 'POST', body: JSON.stringify({ ...body, page: PAGE }) }) : await fetch(API + '?page=' + encodeURIComponent(PAGE));
   const j = await r.json();
   if (!j.ok) throw new Error(j.error || 'failed');
   return j.comments;
  }
+ let queue = Promise.resolve(), inflight = 0;
+ function send(body, temp) {
+  inflight++;
+  if (temp) pend.push(temp);
+  if (body.action === 'resolve') resOv[body.id] = body.resolved;
+  if (body.action === 'delete') delOv.add(body.id);
+  renderAll();
+  queue = queue.then(() => api(body)).then(list => {
+   server = norm(list);
+   if (temp && B?.id === temp.id) { const m = server.filter(c => !c.parent && c.target === temp.target && c.text === temp.text.trim()).pop(); if (m) B.id = m.id }
+  }).catch(e => {
+   toast(body.action === 'delete' && e.message === 'not allowed' ? 'Owner key is not valid.' : body.action === 'add' ? 'Could not post your comment. Please try again.' : 'Could not save that change. Please try again.');
+   if (temp && B?.id === temp.id) closeBub();
+  }).finally(() => {
+   inflight--;
+   if (temp) pend = pend.filter(p => p !== temp);
+   if (body.action === 'resolve') delete resOv[body.id];
+   if (body.action === 'delete') delOv.delete(body.id);
+   renderAll();
+  });
+ }
+ const tmp = o => ({ id: 'tmp' + Math.random().toString(36).slice(2, 9), created: new Date().toISOString(), parent: '', x: null, y: null, resolved: false, pending: true, ...o });
  const byTime = (a, b) => new Date(a.created) - new Date(b.created);
- const tops = () => data.filter(c => !c.parent);
- const kids = id => data.filter(c => c.parent === id).sort(byTime);
+ const tops = () => D.filter(c => !c.parent);
+ const kids = id => D.filter(c => c.parent === id).sort(byTime);
  const pinsFor = k => tops().filter(c => c.target === k && c.x != null && c.y != null).sort(byTime);
  const pinNo = c => pinsFor(c.target).indexOf(c) + 1;
+ const find = id => D.find(c => c.id === id);
  const when = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) };
+ const owner = () => !!get('cKey');
 
- const pinHtml = (c, tag = 'span') => `<${tag} class="pin${c.resolved ? ' done' : ''}" style="left:${c.x}%;top:${c.y}%" data-pin="${esc(c.id)}"${tag === 'button' ? ` type="button" aria-label="Comment ${pinNo(c)}"` : ''}>${pinNo(c)}</${tag}>`;
- const one = c => `<div class="cm"><p class="who"><b>${esc(c.name)}</b><span>${esc(when(c.created))}</span></p><p class="tx">${esc(c.text)}</p></div>`;
+ // ---- rendering ----
+ const one = c => `<div class="cm"><p class="who"><b>${esc(c.name)}</b><span>${c.pending ? 'Posting…' : esc(when(c.created))}</span></p><p class="tx">${esc(c.text)}</p></div>`;
+ const pinHtml = (c, btn, fresh) => `<${btn ? 'button type="button"' : 'span'} class="pin${c.resolved ? ' done' : ''}${c.pending ? ' pend' : ''}${B?.id === c.id ? ' on' : ''}${fresh ? ' new' : ''}" style="left:${c.x}%;top:${c.y}%" data-pin="${esc(c.id)}"${btn ? ` aria-label="Comment ${pinNo(c)} by ${esc(c.name)}" title="${esc(c.name + ': ' + c.text.slice(0, 80))}"` : ''}>${pinNo(c)}</${btn ? 'button' : 'span'}>`;
+ const gl = $('#gl'), gs = $('#gs');
+ const seen = new Set();
+ function renderThumbs() { ALL.forEach(f => { f.querySelector('.pins').innerHTML = pinsFor(f.dataset.k).filter(c => !c.resolved).map(c => pinHtml(c)).join('') }) }
  function where(c) {
   if (KEYS.has(c.target)) { const n = c.x != null ? pinNo(c) : 0; return `<button type="button" class="where" data-open="${esc(c.target)}" data-id="${esc(c.id)}"><img src="img/${esc(c.target)}.jpg" alt=""><span>${esc(label(c.target))}${n ? ' · pin ' + n : ''}</span></button>` }
   return `<p class="wt">${esc(TOPIC[c.target] || 'General')}</p>`;
  }
- function thread(c, inList) {
-  const n = c.x != null && KEYS.has(c.target) ? pinNo(c) : 0, id = esc(c.id);
-  return `<article class="th${c.resolved ? ' done' : ''}" data-th="${id}">${inList ? where(c) : ''}
-   <div class="row">${n && !inList ? `<button type="button" class="pin" data-go="${id}" aria-label="Show pin ${n}">${n}</button>` : ''}<div class="body">${one(c)}${kids(c.id).map(one).join('')}</div></div>
-   <div class="acts"><button type="button" data-reply="${id}">Reply</button><button type="button" data-res="${id}" data-v="${c.resolved ? '0' : '1'}">${c.resolved ? 'Reopen' : 'Mark resolved'}</button></div>
-   <form class="f rf" data-parent="${id}" hidden><input class="rn" maxlength="60" placeholder="Your name" aria-label="Your name"><textarea maxlength="2000" required placeholder="Write a reply" aria-label="Reply"></textarea><div class="fa"><button type="submit" class="pri">Reply</button><button type="button" class="sec" data-cancel>Cancel</button><p class="err" aria-live="polite"></p></div></form>
+ function threadCard(c) {
+  const id = esc(c.id);
+  return `<article class="th${c.resolved ? ' done' : ''}" data-th="${id}">${where(c)}
+   <div class="body">${one(c)}${kids(c.id).map(one).join('')}</div>
+   <div class="acts">${c.pending ? '' : `<button type="button" data-reply="${id}">Reply</button><button type="button" data-res="${id}" data-v="${c.resolved ? '0' : '1'}">${c.resolved ? 'Reopen' : 'Mark resolved'}</button>${owner() ? `<button type="button" class="del" data-del="${id}">Delete</button>` : ''}`}</div>
+   <form class="f rf" data-parent="${id}" hidden><input class="rn" maxlength="60" placeholder="Your name" aria-label="Your name"><textarea maxlength="2000" required placeholder="Write a reply" aria-label="Reply"></textarea><div class="fa"><button type="submit" class="pri">Reply</button><button type="button" class="sec" data-cancel>Cancel</button></div></form>
   </article>`;
  }
-
- // render
- const gl = $('#gl'), gs = $('#gs');
- function renderThumbs() { ALL.forEach(f => { f.querySelector('.pins').innerHTML = pinsFor(f.dataset.k).filter(c => !c.resolved).map(c => pinHtml(c)).join('') }) }
  function renderList() {
+  if (document.querySelector('#gl .rf:not([hidden])')) return;
   const list = tops().sort((a, b) => byTime(b, a));
   const open = list.filter(c => !c.resolved).length;
-  gs.textContent = (list.length ? `${list.length} comment${list.length > 1 ? 's' : ''} · ${open} open` : 'No comments yet') + (API ? '' : '. Preview mode: comments are saved in this browser only.');
-  gl.innerHTML = list.map(c => thread(c, true)).join('');
+  if (loaded) gs.textContent = list.length ? `${list.length} comment${list.length > 1 ? 's' : ''} · ${open} open` : 'No comments yet.';
+  gl.innerHTML = list.map(threadCard).join('');
  }
- const lb = $('#lb'), vi = $('#vi'), vp = $('#vp'), vl = $('#vl'), vf = $('#vf'), vh = $('#vh');
- let cur = -1, draft = null;
+ const lb = $('#lb'), vi = $('#vi'), vp = $('#vp'), vl = $('#vl'), bub = $('#bub');
+ let cur = -1, B = null;
  function renderViewer() {
   if (cur < 0) return;
   const k = ALL[cur].dataset.k;
-  vp.innerHTML = pinsFor(k).map(c => pinHtml(c, 'button')).join('') + (draft ? `<span class="pin draft" style="left:${draft.x}%;top:${draft.y}%">+</span>` : '');
+  vp.innerHTML = pinsFor(k).map(c => { const f = !seen.has(c.id); seen.add(c.id); return pinHtml(c, true, f) }).join('') + (B?.mode === 'new' ? `<span class="pin draft" style="left:${B.x}%;top:${B.y}%">+</span>` : '');
   const list = tops().filter(c => c.target === k).sort(byTime);
   $('#vc').textContent = list.length ? String(list.length) : '';
-  vl.innerHTML = list.length ? list.map(c => thread(c, false)).join('') : '<p class="empty">No comments on this image yet.</p>';
+  vl.innerHTML = list.length ? list.map(c => { const n = kids(c.id).length; return `<button type="button" class="it${c.resolved ? ' done' : ''}${B?.id === c.id ? ' on' : ''}" data-thread="${esc(c.id)}"><span class="pin st${c.resolved ? ' done' : ''}">${pinNo(c) || '•'}</span><span class="b2"><span><b>${esc(c.name)}</b> <small>${c.pending ? 'Posting…' : esc(when(c.created))}</small></span><span class="tx">${esc(c.text)}</span>${n ? `<small>${n} repl${n > 1 ? 'ies' : 'y'}</small>` : ''}${c.resolved ? '<small>Resolved</small>' : ''}</span></button>` }).join('') : `<p class="empty">No comments on this image yet.</p>`;
+  const nm = getName();
+  $('#vme').innerHTML = nm ? `Commenting as <b>${esc(nm)}</b> · <button type="button" class="lk" data-rename>Change</button>` : '';
  }
- function renderAll() { renderThumbs(); renderList(); renderViewer() }
+ function renderAll() { derive(); renderThumbs(); renderList(); renderViewer(); if (B?.mode === 'thread') fillThread(); placeBub() }
 
  async function refresh() {
-  try { data = norm(await api()); renderAll() }
+  try { server = norm(await api()); loaded = true; renderAll() }
   catch (_) { gs.textContent = 'Comments could not be loaded. Check your connection and reload the page.' }
  }
 
- // viewer
- function flash(id) {
-  document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
-  const th = vl.querySelector(`[data-th="${CSS.escape(id)}"]`), pn = vp.querySelector(`[data-pin="${CSS.escape(id)}"]`);
-  th?.classList.add('hl'); pn?.classList.add('hl');
-  th?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+ // ---- toast ----
+ let tt;
+ function toast(msg) { const t = $('#toast'); (lb.open ? lb : document.body).appendChild(t); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3500) }
+
+ // ---- bubble (Figma-style composer and thread) ----
+ const nameField = () => getName() ? '' : '<input class="bn" maxlength="60" placeholder="Your name" aria-label="Your name" autocomplete="name">';
+ const composer = ph => `<form class="cf">${nameField()}<div class="cin"><textarea rows="1" maxlength="2000" placeholder="${ph}" aria-label="${ph}"></textarea><button type="submit" class="snd" aria-label="Post" disabled>↑</button></div>${touch ? '' : '<p class="kh">Enter to post · Shift+Enter for a new line · Esc to close</p>'}</form>`;
+ function showBub() { bub.hidden = false; placeBub() }
+ function closeBub() { B = null; bub.hidden = true; bub.innerHTML = ''; renderViewer() }
+ function placeBub() {
+  if (!B || bub.hidden) return;
+  const sheet = matchMedia('(max-width: 860px)').matches;
+  bub.classList.toggle('sheet', sheet);
+  if (sheet) return;
+  const pin = B.mode === 'new' ? vp.querySelector('.draft') : vp.querySelector(`[data-pin="${CSS.escape(B.id)}"]`);
+  const w = bub.offsetWidth, h = bub.offsetHeight;
+  let l, t;
+  if (pin) { const r = pin.getBoundingClientRect(); l = r.right + 12; if (l + w > innerWidth - 12) l = r.left - 12 - w; t = r.top - 6 }
+  else { const r = vi.getBoundingClientRect(); l = r.left + r.width / 2 - w / 2; t = r.top + 20 }
+  bub.style.left = Math.max(12, l) + 'px';
+  bub.style.top = Math.min(Math.max(12, t), innerHeight - h - 12) + 'px';
  }
- function startAdd(pt) {
-  draft = pt || draft; vf.hidden = false; $('#vadd').hidden = true;
-  $('#vn').value = $('#vn').value || getName();
-  $('#vfn').textContent = draft ? 'Pinned to the spot you tapped. Tap the image again to move it.' : 'Tap the design to pin this comment to a spot (optional).';
-  renderViewer(); $('#vx2').focus({ preventScroll: true });
+ function compose(x, y) {
+  const keep = B?.mode === 'new' ? bub.querySelector('textarea')?.value || '' : '';
+  B = { mode: 'new', x, y };
+  bub.innerHTML = composer('Add a comment');
+  const ta = bub.querySelector('textarea'); ta.value = keep; sync(ta);
+  renderViewer(); showBub(); ta.focus({ preventScroll: true });
  }
- function stopAdd() { draft = null; vf.hidden = true; vf.querySelector('.err').textContent = ''; $('#vx2').value = ''; $('#vadd').hidden = false }
- function open(i, focusId) {
+ function openThread(id) {
+  const c = find(id); if (!c) return;
+  B = { mode: 'thread', id };
+  bub.innerHTML = `<div class="bh"><span class="pin st"></span><span class="bt"></span><button type="button" class="bi rs" data-bres aria-pressed="false">Resolve</button>${owner() ? '<button type="button" class="bi del" data-bdel>Delete</button>' : ''}<button type="button" class="bi x" data-bclose aria-label="Close">×</button></div><div class="msgs"></div>${composer('Reply')}`;
+  renderViewer(); fillThread(); showBub();
+  const m = bub.querySelector('.msgs'); m.scrollTop = m.scrollHeight;
+  if (!touch) bub.querySelector('textarea').focus({ preventScroll: true });
+ }
+ function fillThread() {
+  const c = find(B.id); if (!c) { closeBub(); return }
+  bub.querySelector('.bh .pin').textContent = pinNo(c) || '•';
+  bub.querySelector('.bt').textContent = c.resolved ? 'Resolved' : (c.pending ? 'Posting…' : when(c.created));
+  const rs = bub.querySelector('[data-bres]'); rs.setAttribute('aria-pressed', String(c.resolved)); rs.textContent = c.resolved ? 'Resolved ✓' : 'Resolve'; rs.disabled = !!c.pending;
+  const m = bub.querySelector('.msgs'), atEnd = m.scrollHeight - m.scrollTop - m.clientHeight < 20;
+  m.innerHTML = [c, ...kids(c.id)].map(one).join('');
+  if (atEnd) m.scrollTop = m.scrollHeight;
+  const ta = bub.querySelector('textarea'); ta.disabled = !!c.pending; ta.placeholder = c.pending ? 'Posting…' : 'Reply';
+ }
+ function sync(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(160, ta.scrollHeight) + 'px'; ta.closest('form').querySelector('.snd').disabled = !ta.value.trim() }
+ bub.addEventListener('input', e => { if (e.target.matches('textarea')) sync(e.target) });
+ bub.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeBub(); return }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.matches('textarea')) { e.preventDefault(); e.target.closest('form').requestSubmit() }
+ });
+ bub.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, ta = f.querySelector('textarea'), text = ta.value.trim(); if (!text) return;
+  const bn = f.querySelector('.bn'); if (bn && bn.value.trim()) put('cName', bn.value.trim());
+  const name = getName();
+  if (B.mode === 'new') {
+   const t = tmp({ target: ALL[cur].dataset.k, x: B.x, y: B.y, name: name || 'Guest', text });
+   closeBub();
+   send({ action: 'add', target: t.target, x: t.x, y: t.y, name, text }, t);
+  } else {
+   const t = tmp({ target: 'reply', parent: B.id, name: name || 'Guest', text });
+   ta.value = ''; sync(ta); bn?.remove();
+   send({ action: 'add', target: 'reply', parent: B.id, name, text }, t);
+  }
+ });
+ bub.addEventListener('click', e => {
+  if (e.target.closest('[data-bclose]')) { closeBub(); return }
+  if (e.target.closest('[data-bres]')) { const c = find(B.id); if (c) send({ action: 'resolve', id: c.id, resolved: !c.resolved }); return }
+  const d = e.target.closest('[data-bdel]');
+  if (d) { if (!d.dataset.arm) { d.dataset.arm = 1; d.textContent = 'Confirm delete'; setTimeout(() => { if (d.isConnected) { delete d.dataset.arm; d.textContent = 'Delete' } }, 3000); return } const id = B.id; closeBub(); send({ action: 'delete', id, key: get('cKey') }) }
+ });
+
+ // ---- viewer ----
+ function open(i, threadId) {
   cur = (i + ALL.length) % ALL.length;
   const im = ALL[cur].querySelector('img');
   vi.src = im.currentSrc || im.src; vi.alt = im.alt; $('#vt').textContent = label(ALL[cur].dataset.k);
-  stopAdd(); renderViewer();
+  $('#vh').textContent = (touch ? 'Tap' : 'Click') + ' anywhere on the design to leave a comment.';
+  B = null; bub.hidden = true; ALL[cur].querySelectorAll('[data-pin]').forEach(p => seen.add(p.dataset.pin));
+  pinsFor(ALL[cur].dataset.k).forEach(c => seen.add(c.id));
+  renderViewer();
   if (!lb.open) { try { lb.showModal() } catch (_) {} }
-  if (focusId) flash(focusId);
+  if (threadId) requestAnimationFrame(() => openThread(threadId));
  }
  $('#vprev').addEventListener('click', () => open(cur - 1));
  $('#vnext').addEventListener('click', () => open(cur + 1));
  $('#vx').addEventListener('click', () => lb.close());
- $('#vadd').addEventListener('click', () => startAdd());
- $('#vcancel').addEventListener('click', () => { stopAdd(); renderViewer() });
- lb.addEventListener('close', () => { stopAdd(); cur = -1 });
- lb.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select')) return; if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1) });
+ lb.addEventListener('cancel', e => { if (B) { e.preventDefault(); closeBub() } });
+ lb.addEventListener('close', () => { B = null; bub.hidden = true; cur = -1 });
+ lb.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select') || B) return; if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1) });
  $('#vw').addEventListener('click', e => {
-  const p = e.target.closest('[data-pin]'); if (p) { flash(p.dataset.pin); return }
+  const p = e.target.closest('[data-pin]');
+  if (p) { B?.id === p.dataset.pin ? closeBub() : openThread(p.dataset.pin); return }
+  if (B?.mode === 'thread') { closeBub(); return }
   const r = vi.getBoundingClientRect(); if (!r.width) return;
-  const x = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) * 10) / 10;
-  const y = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)) * 10) / 10;
-  startAdd({ x, y });
+  const x = Math.round(Math.min(98, Math.max(0, (e.clientX - r.left) / r.width * 100)) * 10) / 10;
+  const y = Math.round(Math.min(100, Math.max(3, (e.clientY - r.top) / r.height * 100)) * 10) / 10;
+  compose(x, y);
  });
+ vl.addEventListener('click', e => { const it = e.target.closest('[data-thread]'); if (it) { B?.id === it.dataset.thread ? closeBub() : openThread(it.dataset.thread) } });
+ addEventListener('resize', placeBub);
+ $('.cv').addEventListener('scroll', placeBub, { passive: true });
+ lb.addEventListener('scroll', placeBub, { passive: true });
 
- // posting
- async function post(form, body) {
-  const btn = form.querySelector('[type=submit]'), err = form.querySelector('.err');
-  btn.disabled = true; err.textContent = '';
-  try { data = norm(await api(body)); return true }
-  catch (_) { err.textContent = 'Could not post. Please try again.'; return false }
-  finally { btn.disabled = false }
- }
- vf.addEventListener('submit', async e => {
-  e.preventDefault();
-  const text = $('#vx2').value.trim(); if (!text) return;
-  const name = $('#vn').value.trim(); setName(name);
-  if (await post(vf, { action: 'add', target: ALL[cur].dataset.k, x: draft?.x ?? '', y: draft?.y ?? '', name, text })) { stopAdd(); renderAll() }
- });
- $('#gf').addEventListener('submit', async e => {
+ // ---- page list, general form, owner mode ----
+ $('#gf').addEventListener('submit', e => {
   e.preventDefault();
   const text = $('#gx').value.trim(); if (!text) return;
-  const name = $('#gn').value.trim(); setName(name);
-  if (await post($('#gf'), { action: 'add', target: $('#gt').value, name, text })) { $('#gx').value = ''; renderAll() }
+  const name = $('#gn').value.trim(); if (name) put('cName', name);
+  send({ action: 'add', target: $('#gt').value, name, text }, tmp({ target: $('#gt').value, name: name || 'Guest', text }));
+  $('#gx').value = '';
  });
- document.addEventListener('submit', async e => {
+ document.addEventListener('submit', e => {
   const f = e.target.closest('.rf'); if (!f) return;
   e.preventDefault();
   const text = f.querySelector('textarea').value.trim(); if (!text) return;
-  const name = f.querySelector('.rn').value.trim(); setName(name);
-  if (await post(f, { action: 'add', target: 'reply', parent: f.dataset.parent, name, text })) renderAll();
+  const name = f.querySelector('.rn').value.trim(); if (name) put('cName', name);
+  f.hidden = true;
+  send({ action: 'add', target: 'reply', parent: f.dataset.parent, name, text }, tmp({ target: 'reply', parent: f.dataset.parent, name: name || 'Guest', text }));
  });
- document.addEventListener('click', async e => {
+ document.addEventListener('click', e => {
   const t = e.target;
+  if (t.closest('#lb')) { if (t.closest('[data-rename]')) { put('cName', ''); renderViewer(); toast('Your name will be asked on your next comment.') } return }
   const fig = t.closest('.pw'); if (fig) { open(ALL.indexOf(fig)); return }
   const rp = t.closest('[data-reply]');
   if (rp) { const f = rp.closest('.th').querySelector('.rf'); f.hidden = false; f.querySelector('.rn').value = f.querySelector('.rn').value || getName(); f.querySelector('textarea').focus(); return }
-  const cc = t.closest('[data-cancel]'); if (cc) { cc.closest('.rf').hidden = true; return }
-  const rs = t.closest('[data-res]');
-  if (rs) { rs.disabled = true; try { data = norm(await api({ action: 'resolve', id: rs.dataset.res, resolved: rs.dataset.v === '1' })); renderAll() } catch (_) { rs.disabled = false; rs.textContent = 'Try again' } return }
-  const go = t.closest('[data-go]'); if (go) { flash(go.dataset.go); return }
+  const cc = t.closest('[data-cancel]'); if (cc) { cc.closest('.rf').hidden = true; renderAll(); return }
+  const rs = t.closest('[data-res]'); if (rs) { send({ action: 'resolve', id: rs.dataset.res, resolved: rs.dataset.v === '1' }); return }
+  const dl = t.closest('[data-del]');
+  if (dl) { if (!dl.dataset.arm) { dl.dataset.arm = 1; dl.textContent = 'Confirm delete'; setTimeout(() => { if (dl.isConnected) { delete dl.dataset.arm; dl.textContent = 'Delete' } }, 3000); return } send({ action: 'delete', id: dl.dataset.del, key: get('cKey') }); return }
   const op = t.closest('[data-open]'); if (op) { const i = ALL.findIndex(f => f.dataset.k === op.dataset.open); if (i >= 0) open(i, op.dataset.id) }
  });
+ const of = $('#of');
+ const showOwner = () => { of.hidden = !(location.hash === '#owner' || owner()); $('#ost').textContent = owner() ? 'Owner mode is on for this device. Delete appears on every comment.' : 'Owner mode shows Delete on every comment, on this device only.' };
+ of.addEventListener('submit', e => { e.preventDefault(); const k = $('#okey').value.trim(); if (!k) return; put('cKey', k); $('#okey').value = ''; showOwner(); renderAll() });
+ $('#ooff').addEventListener('click', () => { put('cKey', ''); showOwner(); renderAll() });
+ addEventListener('hashchange', showOwner);
+ showOwner();
 
  $('#gn').value = getName();
  refresh();
- setInterval(() => { if (document.hidden || document.activeElement?.matches('input,textarea,select') || document.querySelector('.rf:not([hidden])') || draft) return; refresh() }, 30000);
+ setInterval(() => { if (document.hidden || inflight || B || document.activeElement?.matches('input,textarea,select') || document.querySelector('.rf:not([hidden])')) return; refresh() }, 20000);
 }
 </script>
 </body></html>
