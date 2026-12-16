@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social post format proposal</title>
-<meta name="claude:search" content="A client proposal comparing three Facebook post formats for a CPA firm: a 4-image album, a 5-slide 4:5 carousel and a single square image, shown with two upcoming posts and their air dates. Viewers can open any image full size, pin comments to exact spots on the design, reply and resolve threads, or leave general comments. Deep green and white, clean brand layout, like a design review board.">
+<meta name="claude:search" content="A client proposal comparing three Facebook post formats for a CPA firm: a 4-image album, a 5-slide 4:5 carousel and a single square image, shown with two upcoming posts and their air dates. Viewers can open any image full size, pin comments to exact spots on the design, reply and resolve threads, or leave general comments. Deep green and white, clean brand layout, like a design review board. A switch shows the revised designs or the first version.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1715);--ink:light-dark(#16211d,#e6eeeb);--mute:light-dark(#5b6b66,#9fb1ab);--line:light-dark(#dfe8e5,#24322e);--soft:light-dark(#edf5f3,#16221f);--g:#0d5743;--teal:#3eb298;--y:#fff56b}
@@ -30,7 +30,7 @@ img{display:block;max-width:100%}
 .pick span{color:#cdeae2;font-size:15px}
 .pick .letter{color:#16211d;font-size:17px}
 .letter{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:#16211d;font-weight:700;font-size:17px;flex:none}
-.opt{border-top:1px solid var(--line)}
+.opt{border-top:1px solid var(--line);scroll-margin-top:68px}
 .opt:nth-of-type(even){background:var(--soft)}
 .oh{display:flex;gap:16px;align-items:center}
 .sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);margin-top:20px}
@@ -60,6 +60,18 @@ img{display:block;max-width:100%}
 @media(max-width:760px){.air,.pick,.sum,.pros,.days{grid-template-columns:minmax(0,1fr)}}
 .hint{color:#cdeae2;font-size:14px;margin-top:10px}
 .hint a{color:#fff}
+.ver{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;padding-inline:max(5vw,16px)}
+.ver .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.seg{display:inline-flex;gap:4px;background:var(--soft);border-radius:99px;padding:4px;flex:none}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.ver p{font-size:14px;color:var(--mute);flex:1 1 280px}
+.chg{border-bottom:1px solid var(--line);padding-block:24px}
+.chg ul{margin:10px 0 0;padding-left:20px;max-width:75ch}
+.chg li{margin-top:4px}
+.bar .seg{background:rgba(255,255,255,.14)}
+.bar .seg button{color:#fff;font-size:14px;padding:0 12px;min-height:40px}
+.bar .seg button[aria-pressed=true]{background:#fff;color:#16211d}
 .pins{position:absolute;inset:0;pointer-events:none}
 .pin{position:absolute;transform:translate(0,-100%);transform-origin:0 100%;min-width:26px;height:26px;padding:0 7px;border-radius:13px 13px 13px 3px;background:var(--y);color:#16211d;font:700 13px/22px "DM Sans",system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin.done{background:#c9d3d0}
@@ -163,6 +175,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .letter{width:30px;height:30px;font-size:15px}
  .track{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
  .track .pw{flex-basis:84%}
+ .ver .seg{width:100%}
+ .ver .seg button{flex:1;padding:0 8px;font-size:14px}
+ .ver p{display:none}
+ .bar{flex-wrap:wrap}
+ .bar .seg{order:5;width:100%}
+ .bar .seg button{flex:1}
  .days{gap:32px}
  .spec span{font-size:13px;padding:5px 12px}
 }
@@ -182,6 +200,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 </nav>
 </div></header>
 
+<div class="ver"><div class="in"><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r3" aria-pressed="true">Revised · Dec 16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><p id="vnote"></p></div></div>
+<section class="band chg" id="changes"><div class="in"><h3>What changed in this revision</h3>
+<ul><li>Larger logo on all images.</li><li>Friday cover: headline and questions moved to the top, with a smaller photo. Also applied to the 4:5 and 1:1 covers.</li><li>Wednesday carousel slide 2: more of the secondary teal, less white.</li></ul></div></section>
+
 <section class="band opt" id="album"><div class="in">
  <div class="oh"><span class="letter">A</span><h2>Photo album</h2></div>
  <div class="sum">
@@ -190,8 +212,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div>
  <div class="days">
-  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img src="img/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img src="img/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
-  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
+  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img src="img/r3/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img src="img/r3/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/r3/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/r3/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
+  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/r3/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/r3/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/r3/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/r3/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
  </div>
 </div></section>
 
@@ -216,8 +238,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div>
  <div class="days">
-  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img src="img/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
-  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
+  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img src="img/r3/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
+  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/r3/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
  </div>
 </div></section>
 
@@ -247,7 +269,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <dialog id="lb" aria-label="Image and comments">
  <div class="vw">
   <div class="stage">
-   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
+   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r3" aria-pressed="true">Revised · Dec 16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
    <div class="cv"><div class="lbw" id="vw"><img id="vi" alt="" draggable="false"><div class="pins" id="vp"></div></div></div>
    <p class="vh" id="vh">Click anywhere on the design to leave a comment.</p>
   </div>
@@ -278,7 +300,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  // carousels
  document.querySelectorAll('.car').forEach(c => {
   const d = c.dataset.d, t = c.querySelector('.track');
-  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
+  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/r3/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
   const nav = document.createElement('div'); nav.className = 'nav';
   nav.innerHTML = '<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button><span>1 / 5</span>';
   c.appendChild(nav);
@@ -293,9 +315,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
  const ALL = [...document.querySelectorAll('.pw')];
  ALL.forEach(f => f.insertAdjacentHTML('beforeend', '<div class="pins" aria-hidden="true"></div>'));
- const KEYS = new Set(ALL.map(f => f.dataset.k));
+ // Each design has a key per version: the first version keeps its original key (WED_01), so existing pins stay on it. The revision uses r3_WED_01.
+ let ver = 'r3';
+ const REV = 'r3_';
+ const keyOf = f => (ver ? REV : '') + f.dataset.k;
+ const base = k => k.startsWith(REV) ? k.slice(REV.length) : k;
+ const srcOf = k => k.startsWith(REV) ? 'img/r3/' + base(k) + '.jpg' : 'img/' + k + '.jpg';
+ const KEYS = new Set(ALL.flatMap(f => [f.dataset.k, REV + f.dataset.k]));
  const DAY = { WED: 'Wednesday', FRI: 'Friday' };
- const label = k => { const [d, a, b] = k.split('_'); if (a === '1x1') return DAY[d] + ' · single image'; if (a === '4x5') return DAY[d] + ' · carousel slide ' + Number(b); return DAY[d] + ' · album image ' + Number(a) };
+ const label = k => { const [d, a, b] = base(k).split('_'); if (a === '1x1') return DAY[d] + ' · single image'; if (a === '4x5') return DAY[d] + ' · carousel slide ' + Number(b); return DAY[d] + ' · album image ' + Number(a) };
  const TOPIC = { general: 'General', A: 'Option A · Photo album', B: 'Option B · Carousel 4:5', C: 'Option C · Single image 1:1' };
 
  // ---- data: server list + optimistic changes ----
@@ -345,9 +373,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const pinHtml = (c, btn, fresh) => `<${btn ? 'button type="button"' : 'span'} class="pin${c.resolved ? ' done' : ''}${c.pending ? ' pend' : ''}${B?.id === c.id ? ' on' : ''}${fresh ? ' new' : ''}" style="left:${c.x}%;top:${c.y}%" data-pin="${esc(c.id)}"${btn ? ` aria-label="Comment ${pinNo(c)} by ${esc(c.name)}" title="${esc(c.name + ': ' + c.text.slice(0, 80))}"` : ''}>${pinNo(c)}</${btn ? 'button' : 'span'}>`;
  const gl = $('#gl'), gs = $('#gs');
  const seen = new Set();
- function renderThumbs() { ALL.forEach(f => { f.querySelector('.pins').innerHTML = pinsFor(f.dataset.k).filter(c => !c.resolved).map(c => pinHtml(c)).join('') }) }
+ function renderThumbs() { ALL.forEach(f => { f.querySelector('.pins').innerHTML = pinsFor(keyOf(f)).filter(c => !c.resolved).map(c => pinHtml(c)).join('') }) }
  function where(c) {
-  if (KEYS.has(c.target)) { const n = c.x != null ? pinNo(c) : 0; return `<button type="button" class="where" data-open="${esc(c.target)}" data-id="${esc(c.id)}"><img src="img/${esc(c.target)}.jpg" alt=""><span>${esc(label(c.target))}${n ? ' · pin ' + n : ''}</span></button>` }
+  if (KEYS.has(c.target)) { const n = c.x != null ? pinNo(c) : 0; return `<button type="button" class="where" data-open="${esc(c.target)}" data-id="${esc(c.id)}"><img src="${esc(srcOf(c.target))}" alt=""><span>${esc(label(c.target))} · ${c.target.startsWith(REV) ? 'revised' : 'first version'}${n ? ' · pin ' + n : ''}</span></button>` }
   return `<p class="wt">${esc(TOPIC[c.target] || 'General')}</p>`;
  }
  function threadCard(c) {
@@ -369,7 +397,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  let cur = -1, B = null;
  function renderViewer() {
   if (cur < 0) return;
-  const k = ALL[cur].dataset.k;
+  const k = keyOf(ALL[cur]);
   vp.innerHTML = pinsFor(k).map(c => { const f = !seen.has(c.id); seen.add(c.id); return pinHtml(c, true, f) }).join('') + (B?.mode === 'new' ? `<span class="pin draft" style="left:${B.x}%;top:${B.y}%">+</span>` : '');
   const list = tops().filter(c => c.target === k).sort(byTime);
   $('#vc').textContent = list.length ? String(list.length) : '';
@@ -443,7 +471,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   const bn = f.querySelector('.bn'); if (bn && bn.value.trim()) put('cName', bn.value.trim());
   const name = getName();
   if (B.mode === 'new') {
-   const t = tmp({ target: ALL[cur].dataset.k, x: B.x, y: B.y, name: name || 'Guest', text });
+   const t = tmp({ target: keyOf(ALL[cur]), x: B.x, y: B.y, name: name || 'Guest', text });
    closeBub();
    send({ action: 'add', target: t.target, x: t.x, y: t.y, name, text }, t);
   } else {
@@ -459,14 +487,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   if (d) { if (!d.dataset.arm) { d.dataset.arm = 1; d.textContent = 'Confirm delete'; setTimeout(() => { if (d.isConnected) { delete d.dataset.arm; d.textContent = 'Delete' } }, 3000); return } const id = B.id; closeBub(); send({ action: 'delete', id, key: get('cKey') }) }
  });
 
+ // ---- versions ----
+ function setVer(v) {
+  ver = v;
+  ALL.forEach(f => { const im = f.querySelector('img'), src = srcOf(keyOf(f)); if (im.getAttribute('src') !== src) im.src = src });
+  document.querySelectorAll('[data-ver]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ver === ver)));
+  $('#vnote').textContent = ver ? 'Showing the latest designs. Your earlier pinned comments are on the first version.' : 'Showing the first version, with the comments pinned to it.';
+  $('#changes').hidden = !ver;
+  renderThumbs();
+ }
+ document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ver]'); if (!b || b.dataset.ver === ver) return;
+  const bar = $('.ver'), inView = !lb.open && bar.getBoundingClientRect().top <= 0;
+  const ref = inView ? [...document.querySelectorAll('.opt')].find(o => o.getBoundingClientRect().bottom > 80) : null, y = ref?.getBoundingClientRect().top;
+  setVer(b.dataset.ver);
+  if (ref) scrollBy({ top: ref.getBoundingClientRect().top - y, behavior: 'instant' });
+  if (lb.open) open(cur);
+ });
+
  // ---- viewer ----
  function open(i, threadId) {
   cur = (i + ALL.length) % ALL.length;
   const im = ALL[cur].querySelector('img');
-  vi.src = im.currentSrc || im.src; vi.alt = im.alt; $('#vt').textContent = label(ALL[cur].dataset.k);
+  vi.src = srcOf(keyOf(ALL[cur])); vi.alt = im.alt; $('#vt').textContent = label(ALL[cur].dataset.k);
   $('#vh').textContent = (touch ? 'Tap' : 'Click') + ' anywhere on the design to leave a comment.';
   B = null; bub.hidden = true; ALL[cur].querySelectorAll('[data-pin]').forEach(p => seen.add(p.dataset.pin));
-  pinsFor(ALL[cur].dataset.k).forEach(c => seen.add(c.id));
+  pinsFor(keyOf(ALL[cur])).forEach(c => seen.add(c.id));
   renderViewer();
   if (!lb.open) { try { lb.showModal() } catch (_) {} }
   if (threadId) requestAnimationFrame(() => openThread(threadId));
@@ -517,7 +563,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   const rs = t.closest('[data-res]'); if (rs) { send({ action: 'resolve', id: rs.dataset.res, resolved: rs.dataset.v === '1' }); return }
   const dl = t.closest('[data-del]');
   if (dl) { if (!dl.dataset.arm) { dl.dataset.arm = 1; dl.textContent = 'Confirm delete'; setTimeout(() => { if (dl.isConnected) { delete dl.dataset.arm; dl.textContent = 'Delete' } }, 3000); return } send({ action: 'delete', id: dl.dataset.del, key: get('cKey') }); return }
-  const op = t.closest('[data-open]'); if (op) { const i = ALL.findIndex(f => f.dataset.k === op.dataset.open); if (i >= 0) open(i, op.dataset.id) }
+  const op = t.closest('[data-open]'); if (op) { const k = op.dataset.open, i = ALL.findIndex(f => f.dataset.k === base(k)); if (i >= 0) { setVer(k.startsWith(REV) ? 'r3' : ''); open(i, op.dataset.id) } }
  });
  const of = $('#of');
  const showOwner = () => { of.hidden = !(location.hash === '#owner' || owner()); $('#ost').textContent = owner() ? 'Owner mode is on for this device. Delete appears on every comment.' : 'Owner mode shows Delete on every comment, on this device only.' };
@@ -527,6 +573,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  showOwner();
 
  $('#gn').value = getName();
+ setVer('r3');
  refresh();
  setInterval(() => { if (document.hidden || inflight || B || document.activeElement?.matches('input,textarea,select') || document.querySelector('.rf:not([hidden])')) return; refresh() }, 20000);
 }
