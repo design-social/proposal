@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social post format proposal</title>
-<meta name="claude:search" content="A client proposal comparing three Facebook post formats for a CPA firm: a 4-image album, a 5-slide 4:5 carousel and a single square image, shown with two upcoming posts and their air dates. Viewers can open any image full size, pin comments to exact spots on the design, reply and resolve threads, or leave general comments. Deep green and white, clean brand layout, like a design review board. A switch shows the revised designs or the first version.">
+<meta name="claude:search" content="A client proposal comparing three Facebook post formats for a CPA firm: a 4-image album, a 5-slide 4:5 carousel and a single square image, shown with two upcoming posts and their air dates. Viewers can open any image full size, pin comments to exact spots on the design, reply and resolve threads, or leave general comments. Deep green and white, clean brand layout, like a design review board. A switch shows the latest designs or earlier versions.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1715);--ink:light-dark(#16211d,#e6eeeb);--mute:light-dark(#5b6b66,#9fb1ab);--line:light-dark(#dfe8e5,#24322e);--soft:light-dark(#edf5f3,#16221f);--g:#0d5743;--teal:#3eb298;--y:#fff56b}
@@ -164,6 +164,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .side{border-radius:16px 16px 0 0;overflow:visible;padding-bottom:40px}
  .cmts .grid{grid-template-columns:minmax(0,1fr)}
 }
+@media(min-width:861px) and (max-width:1240px){.bar{flex-wrap:wrap}.bar .seg{order:5;width:100%}.bar .seg button{flex:1}#vi{max-height:calc(100dvh - 172px)}}
 @media(max-width:600px){
  .band{padding-block:32px}
  .pick{margin-top:28px}
@@ -176,7 +177,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .track{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
  .track .pw{flex-basis:84%}
  .ver .seg{width:100%}
- .ver .seg button{flex:1;padding:0 8px;font-size:14px}
+ .ver .seg button{flex:1;padding:4px 6px;font-size:14px;line-height:1.2}
  .ver p{display:none}
  .bar{flex-wrap:wrap}
  .bar .seg{order:5;width:100%}
@@ -200,9 +201,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 </nav>
 </div></header>
 
-<div class="ver"><div class="in"><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r3" aria-pressed="true">Revised · Dec 16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><p id="vnote"></p></div></div>
+<div class="ver"><div class="in"><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r5" aria-pressed="true">Revised · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><p id="vnote"></p></div></div>
 <section class="band chg" id="changes"><div class="in"><h3>What changed in this revision</h3>
-<ul><li>Larger logo on all images.</li><li>Friday cover: headline and questions moved to the top, with a smaller photo. Also applied to the 4:5 and 1:1 covers.</li><li>Wednesday carousel slide 2: more of the secondary teal, less white.</li></ul></div></section>
+<ul data-for="r5"><li>Larger text on every image, so it is easier to read on a phone.</li><li>Shorter copy: each image focuses on the key question.</li><li>Smaller photos, so the message comes first.</li></ul>
+<ul data-for="r3" hidden><li>Larger logo on all images.</li><li>Friday cover: headline and questions moved to the top, with a smaller photo. Also applied to the 4:5 and 1:1 covers.</li><li>Wednesday carousel slide 2: more of the secondary teal, less white.</li></ul></div></section>
 
 <section class="band opt" id="album"><div class="in">
  <div class="oh"><span class="letter">A</span><h2>Photo album</h2></div>
@@ -212,8 +214,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div>
  <div class="days">
-  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img src="img/r3/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img src="img/r3/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/r3/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/r3/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
-  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/r3/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/r3/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/r3/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/r3/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
+  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img src="img/r5/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img src="img/r5/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/r5/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/r5/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
+  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/r5/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/r5/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/r5/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/r5/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
  </div>
 </div></section>
 
@@ -238,8 +240,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div>
  <div class="days">
-  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img src="img/r3/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
-  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/r3/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
+  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img src="img/r5/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
+  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/r5/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
  </div>
 </div></section>
 
@@ -269,7 +271,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <dialog id="lb" aria-label="Image and comments">
  <div class="vw">
   <div class="stage">
-   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r3" aria-pressed="true">Revised · Dec 16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
+   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r5" aria-pressed="true">Revised · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
    <div class="cv"><div class="lbw" id="vw"><img id="vi" alt="" draggable="false"><div class="pins" id="vp"></div></div></div>
    <p class="vh" id="vh">Click anywhere on the design to leave a comment.</p>
   </div>
@@ -300,7 +302,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  // carousels
  document.querySelectorAll('.car').forEach(c => {
   const d = c.dataset.d, t = c.querySelector('.track');
-  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/r3/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
+  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/r5/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
   const nav = document.createElement('div'); nav.className = 'nav';
   nav.innerHTML = '<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button><span>1 / 5</span>';
   c.appendChild(nav);
@@ -315,13 +317,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
  const ALL = [...document.querySelectorAll('.pw')];
  ALL.forEach(f => f.insertAdjacentHTML('beforeend', '<div class="pins" aria-hidden="true"></div>'));
- // Each design has a key per version: the first version keeps its original key (WED_01), so existing pins stay on it. The revision uses r3_WED_01.
- let ver = 'r3';
- const REV = 'r3_';
- const keyOf = f => (ver ? REV : '') + f.dataset.k;
- const base = k => k.startsWith(REV) ? k.slice(REV.length) : k;
- const srcOf = k => k.startsWith(REV) ? 'img/r3/' + base(k) + '.jpg' : 'img/' + k + '.jpg';
- const KEYS = new Set(ALL.flatMap(f => [f.dataset.k, REV + f.dataset.k]));
+ // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first.
+ const VERS = [{ id: 'r5', name: 'Revised · Dec 17' }, { id: 'r3', name: 'Revised · Dec 16' }, { id: '', name: 'First version' }];
+ let ver = VERS[0].id;
+ const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
+ const keyFor = (v, k) => v ? v + '_' + k : k;
+ const keyOf = f => keyFor(ver, f.dataset.k);
+ const base = k => { const v = verOf(k).id; return v ? k.slice(v.length + 1) : k };
+ const srcOf = k => { const v = verOf(k).id; return 'img/' + (v ? v + '/' : '') + base(k) + '.jpg' };
+ const KEYS = new Set(ALL.flatMap(f => VERS.map(v => keyFor(v.id, f.dataset.k))));
  const DAY = { WED: 'Wednesday', FRI: 'Friday' };
  const label = k => { const [d, a, b] = base(k).split('_'); if (a === '1x1') return DAY[d] + ' · single image'; if (a === '4x5') return DAY[d] + ' · carousel slide ' + Number(b); return DAY[d] + ' · album image ' + Number(a) };
  const TOPIC = { general: 'General', A: 'Option A · Photo album', B: 'Option B · Carousel 4:5', C: 'Option C · Single image 1:1' };
@@ -375,7 +379,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const seen = new Set();
  function renderThumbs() { ALL.forEach(f => { f.querySelector('.pins').innerHTML = pinsFor(keyOf(f)).filter(c => !c.resolved).map(c => pinHtml(c)).join('') }) }
  function where(c) {
-  if (KEYS.has(c.target)) { const n = c.x != null ? pinNo(c) : 0; return `<button type="button" class="where" data-open="${esc(c.target)}" data-id="${esc(c.id)}"><img src="${esc(srcOf(c.target))}" alt=""><span>${esc(label(c.target))} · ${c.target.startsWith(REV) ? 'revised' : 'first version'}${n ? ' · pin ' + n : ''}</span></button>` }
+  if (KEYS.has(c.target)) { const n = c.x != null ? pinNo(c) : 0; return `<button type="button" class="where" data-open="${esc(c.target)}" data-id="${esc(c.id)}"><img src="${esc(srcOf(c.target))}" alt=""><span>${esc(label(c.target))} · ${esc(verOf(c.target).name)}${n ? ' · pin ' + n : ''}</span></button>` }
   return `<p class="wt">${esc(TOPIC[c.target] || 'General')}</p>`;
  }
  function threadCard(c) {
@@ -492,8 +496,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   ver = v;
   ALL.forEach(f => { const im = f.querySelector('img'), src = srcOf(keyOf(f)); if (im.getAttribute('src') !== src) im.src = src });
   document.querySelectorAll('[data-ver]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ver === ver)));
-  $('#vnote').textContent = ver ? 'Showing the latest designs. Your earlier pinned comments are on the first version.' : 'Showing the first version, with the comments pinned to it.';
+  $('#vnote').textContent = ver === VERS[0].id ? 'Showing the latest designs. Earlier pinned comments stay on the version they were made on.' : 'Showing an earlier version, with the comments pinned to it.';
   $('#changes').hidden = !ver;
+  document.querySelectorAll('#changes [data-for]').forEach(u => u.hidden = u.dataset.for !== ver);
   renderThumbs();
  }
  document.addEventListener('click', e => {
@@ -563,7 +568,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   const rs = t.closest('[data-res]'); if (rs) { send({ action: 'resolve', id: rs.dataset.res, resolved: rs.dataset.v === '1' }); return }
   const dl = t.closest('[data-del]');
   if (dl) { if (!dl.dataset.arm) { dl.dataset.arm = 1; dl.textContent = 'Confirm delete'; setTimeout(() => { if (dl.isConnected) { delete dl.dataset.arm; dl.textContent = 'Delete' } }, 3000); return } send({ action: 'delete', id: dl.dataset.del, key: get('cKey') }); return }
-  const op = t.closest('[data-open]'); if (op) { const k = op.dataset.open, i = ALL.findIndex(f => f.dataset.k === base(k)); if (i >= 0) { setVer(k.startsWith(REV) ? 'r3' : ''); open(i, op.dataset.id) } }
+  const op = t.closest('[data-open]'); if (op) { const k = op.dataset.open, i = ALL.findIndex(f => f.dataset.k === base(k)); if (i >= 0) { setVer(verOf(k).id); open(i, op.dataset.id) } }
  });
  const of = $('#of');
  const showOwner = () => { of.hidden = !(location.hash === '#owner' || owner()); $('#ost').textContent = owner() ? 'Owner mode is on for this device. Delete appears on every comment.' : 'Owner mode shows Delete on every comment, on this device only.' };
@@ -573,7 +578,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  showOwner();
 
  $('#gn').value = getName();
- setVer('r3');
+ setVer(VERS[0].id);
  refresh();
  setInterval(() => { if (document.hidden || inflight || B || document.activeElement?.matches('input,textarea,select') || document.querySelector('.rf:not([hidden])')) return; refresh() }, 20000);
 }
