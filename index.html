@@ -11,7 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em}
+h1,h2,h3,h4{margin:0;line-height:1.05;letter-spacing:-.02em}
 h1{font-size:clamp(34px,5.4vw,52px);font-weight:700;max-width:16ch}
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
 h3{font-size:17px;font-weight:700}
@@ -24,7 +24,7 @@ img{display:block;max-width:100%}
 .letter-card{background:#fff;color:#16211d;border-radius:16px;padding:clamp(20px,2.6vw,32px);font-size:16px;line-height:1.55;display:grid;gap:12px;align-content:start}
 .hb .lead{margin-top:0}
 @media(min-width:861px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:20px clamp(28px,5vw,72px)}.letter-card{grid-column:2;grid-row:1/3}}
-.air{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.air div{border-left:3px solid var(--y);padding:4px 0 4px 16px}.air b{display:block;font-size:clamp(25px,2.6vw,30px);line-height:1.2;letter-spacing:-.02em;color:#fff}.air span{display:block;margin-top:4px;color:#cdeae2;font-size:17px}
+.air{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.air b{display:block;font-size:clamp(25px,2.6vw,30px);line-height:1.2;letter-spacing:-.02em;color:#fff}.air span{display:block;margin-top:4px;color:#cdeae2;font-size:17px}
 .ask{font-size:clamp(19px,2vw,22px);font-weight:700;line-height:1.35;margin-top:36px}
 .pick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
 .grp{display:flex;flex-direction:column;gap:8px}
@@ -32,24 +32,19 @@ img{display:block;max-width:100%}
 .grp p small{color:#cdeae2;font-size:15px;font-weight:500;margin-left:6px}
 .grp>div{flex:1;display:grid;gap:2px;border-radius:16px;overflow:hidden;background:#0a4535}
 .grp.two>div{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pick a{background:#11634d;padding:22px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:12px}
-.pick a:hover,.pick a:focus-visible{background:#167257;outline:none}
+.pick .cd{background:#11634d;padding:22px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:12px}
 .pick .ic{display:flex;gap:4px;height:64px;align-items:stretch}
 .pick .ic i{background:#cdeae2;border-radius:3px;display:block}
 .pick b{font-size:22px;line-height:1.2}
-.pick a>span{color:#cdeae2;font-size:15px}
+.pick .cd>span{color:#cdeae2;font-size:15px}
 em{font-style:normal}
 .pick em{display:block;color:var(--y);font-size:16px}
 .opts2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(28px,4vw,56px);margin-top:32px}
-.ot{font-size:clamp(25px,2.6vw,30px);line-height:1.2}
-.ot em{display:table;background:var(--y);color:#16211d;border-radius:99px;font-size:16px;letter-spacing:0;padding:5px 14px;margin-bottom:10px}
-.fo{scroll-margin-top:16px}
-.fo .days{margin-top:14px}
-.fo .day h3{font-size:25px;margin-bottom:10px}
+.fo{scroll-margin-top:76px}
+.fo .shot{margin-top:18px}
 .fo .sum,.fo .pros{grid-template-columns:minmax(0,1fr);gap:14px}
 .pf{display:block;color:light-dark(#1f8a6f,#3eb298);font-size:.72em;margin-top:6px}
-.opt{border-top:1px solid var(--line);scroll-margin-top:68px}
-.opt:nth-of-type(even){background:var(--soft)}
+.opt{border-top:1px solid var(--line);scroll-margin-top:60px}
 .oh{display:flex;gap:16px;align-items:center}
 .sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);margin-top:20px}
 .sum p{color:var(--mute);font-size:17px;max-width:52ch}
@@ -59,9 +54,6 @@ em{font-style:normal}
 .pros div{padding-left:14px;border-left:3px solid var(--teal)}
 .pros div.c{border-color:var(--line)}
 .pros b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:2px}
-.days{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:32px}
-.day h3{margin-bottom:14px;font-size:clamp(25px,2.6vw,30px);line-height:1.2}
-.day h3 small{font-weight:500;color:var(--ink);font-size:17px;letter-spacing:0;margin-left:10px;display:inline-block}
 .alb{display:grid;gap:3px;background:var(--line);border:3px solid var(--line);border-radius:10px;overflow:hidden}
 .pw{position:relative;margin:0;display:block;cursor:zoom-in;overflow:hidden}
 .pw img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
@@ -77,16 +69,16 @@ em{font-style:normal}
 .one .pw{aspect-ratio:1;border-radius:10px;border:1px solid var(--line)}
 .tall .pw{aspect-ratio:4/5}
 @media(max-width:1100px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.grp.two{grid-column:1/3}}
-@media(max-width:760px){.air,.pick,.sum,.pros,.days,.opts2,.grp.two>div{grid-template-columns:minmax(0,1fr)}.grp.two{grid-column:auto}.opts2{gap:48px}}
+@media(max-width:760px){.air,.pick,.sum,.pros,.opts2,.grp.two>div{grid-template-columns:minmax(0,1fr)}.grp.two{grid-column:auto}.opts2{gap:48px}}
 .hint{color:#cdeae2;font-size:14px;margin-top:10px}
 .hint a{color:#fff}
-.ver{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;padding-inline:max(5vw,16px)}
+.ver{position:sticky;top:61px;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;padding-inline:max(5vw,16px)}
 .ver .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .seg{display:inline-flex;gap:4px;background:var(--soft);border-radius:99px;padding:4px;flex:none}
 .seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--g);color:#fff}
 .ver p{font-size:14px;color:var(--mute);flex:1 1 280px}
-.chg{border-bottom:1px solid var(--line);padding-block:24px}
+.chg{border-bottom:1px solid var(--line);padding-block:24px;background:var(--soft)}
 .chg ul{margin:10px 0 0;padding-left:20px;max-width:75ch}
 .chg li{margin-top:4px}
 .bar .seg{background:rgba(255,255,255,.14)}
@@ -188,12 +180,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @media(max-width:600px){
  .band{padding-block:32px}
  .ask{margin-top:28px}
- .pick a{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:14px 16px;align-items:center}
+ .pick .cd{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:14px 16px;align-items:center}
  .pick .ic{grid-row:1/3;height:44px}
  .pick em{font-size:14px}
  .pick{gap:20px}
  .pick b{font-size:18px}
- .pick a>span{font-size:14px}
+ .pick .cd>span{font-size:14px}
+ .go{grid-column:1/-1;margin-top:8px}
  .track{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
  .track .pw{flex-basis:84%}
  .ver .seg{width:100%}
@@ -202,27 +195,50 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .ver p{display:none}
  .bar{flex-wrap:wrap}
  .bar .seg{order:5;width:100%}
- .days{gap:32px}
  .spec span{font-size:13px;padding:5px 12px}
 }
 @media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
-/* Wednesday is hidden with the "no-wed" class on <body>. Remove the class to show it again (and change "the post below" back to "the two posts below"). */
-.no-wed [data-day=WED]{display:none}
-.no-wed .air,.no-wed .days{grid-template-columns:minmax(0,1fr)}
+/* The page is grouped by day: one .part per post, each with its own colour. */
+.air a{display:block;border-left:3px solid var(--y);padding:4px 0 4px 16px;text-decoration:none}
+.air a:hover b,.air a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #3eb298;color:#fff;font-size:15px;font-weight:500;text-decoration:none}
+.go a:hover,.go a:focus-visible{background:#fff;color:#16211d;outline:none}
+.sw{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;padding-inline:max(5vw,16px)}
+.sw .in{display:flex;gap:8px}
+.sw a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
+.sw a small{font-size:14px;font-weight:500;margin-left:8px}
+.sw a[href="#wednesday"][aria-current]{background:var(--teal);border-color:var(--teal);color:#10211b}
+.sw a[href="#friday"][aria-current]{background:var(--g);border-color:var(--g);color:#fff}
+.sw a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.part{scroll-margin-top:60px}
+.part.fri{background:var(--soft)}
+.dh{padding-block:clamp(36px,5vw,60px)}
+.dh h2{font-size:clamp(36px,5.6vw,64px);line-height:1.05}
+.dh p{font-size:clamp(19px,2vw,24px);line-height:1.35;margin-top:12px;max-width:40ch}
+.wed .dh{background:var(--teal);color:#10211b}
+.fri .dh{background:var(--g);color:#fff}
+.fri .dh p{color:#cdeae2}
+.dh+.opt,.chg+.opt{border-top:0}
+.opt .fh{font-size:clamp(26px,3vw,36px);line-height:1.15}
+.opts2 .fh{font-size:clamp(25px,2.6vw,30px);line-height:1.2}
+.fh em{display:table;background:var(--y);color:#16211d;border-radius:99px;font-size:16px;letter-spacing:0;padding:5px 14px;margin-bottom:10px}
+.fh .pf{font-size:18px;letter-spacing:0}
+.fh,.dh h2,.dh p,.air b{text-wrap:balance}
+.fmt{display:grid;gap:24px}
+.fmt .sum,.fmt .pros{grid-template-columns:minmax(0,1fr);gap:16px}
+.shot{align-self:start}
 @media(min-width:761px){
- .no-wed .opt:not(.cmts):not(.fb) .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(28px,5vw,72px)}
- .no-wed .opt:not(.cmts):not(.fb) .in>*{grid-column:1}
- .no-wed .opt:not(.cmts):not(.fb) .in>.days{grid-column:2;grid-row:1/5;margin-top:0}
- .no-wed .sum,.no-wed .pros{grid-template-columns:minmax(0,1fr);gap:16px}
- .no-wed .track .pw{flex-basis:62%}
- .no-wed .one .pw{max-width:600px}
- .no-wed .fb .one .pw{max-width:none}
+ .fmt{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+ .fmt .track .pw{flex-basis:62%}
+ .fmt .one .pw{max-width:600px}
 }
+@media(max-width:760px){.fmt .tx1{display:contents}.fmt .shot{order:1}.fmt .sum,.fmt .pros{order:2;margin-top:0}}
+@media(max-width:600px){.sw a{flex:1;padding:0 8px}}
 /* Only the latest version is shown with the "one-ver" class on <body>. Remove the class to bring back the version buttons. */
 .one-ver .ver,.one-ver .bar .seg{display:none}
-.one-ver .opt{scroll-margin-top:0}
 @media(min-width:861px){.one-ver #vi{max-height:calc(100dvh - 116px)}}
-</style></head><body class="no-wed one-ver">
+</style></head><body class="one-ver">
 
 <header class="band top"><div class="in">
 <div class="hero">
@@ -235,85 +251,84 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <p>I understand that you want to keep things minimal. My goal was to keep them minimal without making them feel too plain. In my experience, the visual is what catches a potential client's eye first, and then the message can do its work.</p>
 <p>I'd love to hear what you think.<br><b>Kim Anh</b></p>
 </div>
-<div class="hb"><p class="lead">The same content and brand in four formats, shown with the post below. Upcoming posts can use any of them, depending on the content of each post.</p>
-<div class="air"><div data-day="WED"><b>Wednesday, Dec 16, 2026</b><span>Your business has grown. Have your accounting needs changed?</span></div><div><b>Friday, Dec 18, 2026</b><span>Looking for a CPA who understands your HOA?</span></div></div>
+<div class="hb"><p class="lead">The same content and brand in four formats, shown with the two posts below. Upcoming posts can use any of them, depending on the content of each post.</p>
+<div class="air"><a href="#wednesday"><b>Wednesday, Dec&nbsp;16, 2026</b><span>Your business has grown. Have your accounting needs changed?</span></a><a href="#friday"><b>Friday, Dec&nbsp;18, 2026</b><span>Looking for a CPA who understands your HOA?</span></a></div>
 <p class="hint">Tap any image to see it full size and comment right on the design. Or leave a <a href="#comments">general comment</a>.</p></div>
 </div>
 <p class="ask">Which option works best for you? Choose one or a mix, and let me know in the comments.</p>
 <nav class="pick" aria-label="Options">
  <div class="grp two"><p>Facebook <small>2 options</small></p><div>
-  <a href="#album"><div class="ic" aria-hidden="true"><i style="flex:2"></i><span style="flex:1;display:grid;gap:4px"><i></i><i></i><i></i></span></div><b><em>Option 1</em>Photo album</b><span>4 images · one large + three squares</span></a>
-  <a href="#single45"><div class="ic" aria-hidden="true"><i style="flex:0 0 auto;aspect-ratio:4/5"></i></div><b><em>Option 2</em>Single image 4:5</b><span>1 tall image · three questions at a glance</span></a>
+  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:2"></i><span style="flex:1;display:grid;gap:4px"><i></i><i></i><i></i></span></div><b><em>Option 1</em>Photo album</b><span>4 images · one large + three squares</span><div class="go"><a href="#wed-album" aria-label="Wednesday, photo album">Wednesday</a><a href="#fri-album" aria-label="Friday, photo album">Friday</a></div></div>
+  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:0 0 auto;aspect-ratio:4/5"></i></div><b><em>Option 2</em>Single image 4:5</b><span>1 tall image · three questions at a glance</span><div class="go"><a href="#fri-single45" aria-label="Friday, single image 4:5">Friday only</a></div></div>
  </div></div>
  <div class="grp"><p>Facebook, Instagram</p><div>
-  <a href="#carousel"><div class="ic" aria-hidden="true"><i style="flex:4"></i><i style="flex:4"></i><i style="flex:4;opacity:.6"></i><i style="flex:2;opacity:.35"></i></div><b>Carousel 4:5</b><span>5 vertical slides · one point per slide</span></a>
+  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:4"></i><i style="flex:4"></i><i style="flex:4;opacity:.6"></i><i style="flex:2;opacity:.35"></i></div><b>Carousel 4:5</b><span>5 vertical slides · one point per slide</span><div class="go"><a href="#wed-carousel" aria-label="Wednesday, carousel 4:5">Wednesday</a><a href="#fri-carousel" aria-label="Friday, carousel 4:5">Friday</a></div></div>
  </div></div>
  <div class="grp"><p>LinkedIn</p><div>
-  <a href="#single"><div class="ic" aria-hidden="true"><i style="flex:0 0 auto;aspect-ratio:1"></i></div><b>Single image 1:1</b><span>1 square image · the whole message at once</span></a>
+  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:0 0 auto;aspect-ratio:1"></i></div><b>Single image 1:1</b><span>1 square image · the whole message at once</span><div class="go"><a href="#wed-linkedin" aria-label="Wednesday, LinkedIn single image 1:1">Wednesday</a><a href="#fri-linkedin" aria-label="Friday, LinkedIn single image 1:1">Friday</a></div></div>
  </div></div>
 </nav>
 </div></header>
 
+<nav class="sw" aria-label="Posts by day"><div class="in"><a href="#wednesday">Wednesday<small>Dec 16</small></a><a href="#friday">Friday<small>Dec 18</small></a></div></nav>
 <div class="ver"><div class="in"><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r8" aria-pressed="true">Revised · Dec&nbsp;17</button><button type="button" data-ver="r5" aria-pressed="false">Earlier · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><p id="vnote"></p></div></div>
-<section class="band chg" id="changes"><div class="in"><h3>What changed in this revision</h3>
+<main>
+<section class="part wed" id="wednesday">
+ <header class="band dh"><div class="in"><h2>Wednesday, Dec 16, 2026</h2><p>Your business has grown. Have your accounting needs changed?</p></div></header>
+ <section class="band opt" id="wed-album"><div class="in fmt">
+  <div class="tx1"><h3 class="fh">Wednesday · Photo album <span class="pf">Facebook</span></h3>
+   <div class="sum"><p>A strong cover photo with three supporting images. Facebook shows all four together as a grid in the feed.</p><div class="spec"><span>4 images</span><span>Landscape cover 2000×1333</span><span>3 squares 2000×2000</span></div></div>
+   <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div></div>
+  <div class="shot alb h"><figure class="pw big" data-k="WED_01"><img loading="lazy" src="img/r5c/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img loading="lazy" src="img/r5c/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img loading="lazy" src="img/r5c/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img loading="lazy" src="img/r5c/WED_04.jpg" alt="Wednesday image 4"></figure></div>
+ </div></section>
+ <section class="band opt" id="wed-carousel"><div class="in fmt">
+  <div class="tx1"><h3 class="fh">Wednesday · Carousel 4:5 <span class="pf">Facebook, Instagram</span></h3>
+   <div class="sum"><p>Five tall slides: cover, three questions, call to action. Readers move through it one point at a time.</p><div class="spec"><span>5 images</span><span>1600×2000 each</span></div></div>
+   <div class="pros"><div><b>Best for</b>Step-by-step content. The tall format takes the most space in a mobile feed, and the same files work on Instagram.</div><div class="c"><b>Keep in mind</b>Five images per post to produce and review.</div></div></div>
+  <div class="shot car" data-d="WED"><div class="track" tabindex="0" aria-label="Wednesday slides"></div></div>
+ </div></section>
+ <section class="band opt" id="wed-linkedin"><div class="in fmt">
+  <div class="tx1"><h3 class="fh">Wednesday · Single image 1:1 <span class="pf">LinkedIn</span></h3>
+   <div class="sum"><p>One square image that carries the headline and all three points, with the details in the caption.</p><div class="spec"><span>1 image</span><span>2000×2000</span></div></div>
+   <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div></div>
+  <div class="shot one"><figure class="pw" data-k="WED_1x1"><img loading="lazy" src="img/r5c/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
+ </div></section>
+</section>
+
+<section class="part fri" id="friday">
+ <header class="band dh"><div class="in"><h2>Friday, Dec 18, 2026</h2><p>Looking for a CPA who understands your HOA?</p></div></header>
+ <section class="band chg" id="changes"><div class="in"><h3>What changed for Friday in this revision</h3>
 <ul data-for="r8"><li>New Friday copy, based on your latest document.</li><li>One visual idea throughout: three questions, three houses.</li><li>Soft green gradients and a cleaner layout, with large text for mobile.</li><li>The square image now has a short line under each question, for LinkedIn.</li><li>New for Facebook: a second option, a single 4:5 image.</li></ul>
 <ul data-for="r5" hidden><li>Larger text on every image, so it is easier to read on a phone.</li><li>Shorter copy: each image focuses on the key question.</li><li>Smaller photos, so the message comes first.</li></ul>
 <ul data-for="r3" hidden><li>Larger logo on all images.</li><li>Friday cover: headline and questions moved to the top, with a smaller photo. Also applied to the 4:5 and 1:1 covers.</li><li data-day="WED">Wednesday carousel slide 2: more of the secondary teal, less white.</li></ul></div></section>
-
-<section class="band opt fb" id="facebook"><div class="in">
- <h2>Facebook <span class="pf">Two options</span></h2>
- <div class="opts2">
-  <article class="fo" id="album">
-   <h3 class="ot"><em>Option 1</em>Photo album</h3>
- <div class="days">
-  <div class="day" data-day="WED"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img loading="lazy" src="img/r5c/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img loading="lazy" src="img/r5c/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img loading="lazy" src="img/r5c/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img loading="lazy" src="img/r5c/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
-  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/r9/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/r9/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/r9/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/r9/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
- </div>
- <div class="sum">
-  <p>A strong cover photo with three supporting images. Facebook shows all four together as a grid in the feed.</p>
-  <div class="spec"><span>4 images</span><span>Cover 2000×1333 or 1333×2000</span><span>3 squares 2000×2000</span><span>Facebook</span></div>
- </div>
- <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div>
-  </article>
-  <article class="fo" id="single45">
-   <h3 class="ot"><em>Option 2</em>Single image 4:5</h3>
- <div class="days">
-  <div class="day one tall"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_single_4x5" data-only="r8"><img src="img/r9/FRI_single_4x5.jpg" alt="Friday single 4:5 post for Facebook" loading="lazy"></figure></div>
- </div>
- <div class="sum">
-  <p>One tall image made for the Facebook feed: one photo, one headline, and three questions with a short line under each.</p>
-  <div class="spec"><span>1 image</span><span>1600×2000</span><span>Facebook</span></div>
- </div>
- <div class="pros"><div><b>Best for</b>A quick, complete message that takes up more of the screen on a phone.</div><div class="c"><b>Keep in mind</b>Each question gets one short line, so more details go in the caption.</div></div>
-  </article>
- </div>
-</div></section>
-
-<section class="band opt" id="carousel"><div class="in">
- <div class="oh"><h2>Facebook, Instagram <span class="pf">Carousel 4:5</span></h2></div>
- <div class="sum">
-  <p>Five tall slides: cover, three questions, call to action. Readers move through it one point at a time.</p>
-  <div class="spec"><span>5 images</span><span>1600×2000 each</span><span>Facebook</span><span>Instagram</span></div>
- </div>
- <div class="pros"><div><b>Best for</b>Step-by-step content. The tall format takes the most space in a mobile feed, and the same files work on Instagram.</div><div class="c"><b>Keep in mind</b>Five images per post to produce and review.</div></div>
- <div class="days">
-  <div class="day car" data-d="WED" data-day="WED"><h3>Wednesday<small>airs Dec 16</small></h3><div class="track" tabindex="0" aria-label="Wednesday slides"></div></div>
-  <div class="day car" data-d="FRI"><h3>Friday<small>airs Dec 18</small></h3><div class="track" tabindex="0" aria-label="Friday slides"></div></div>
- </div>
-</div></section>
-
-<section class="band opt" id="single"><div class="in">
- <div class="oh"><h2>LinkedIn <span class="pf">Single image 1:1</span></h2></div>
- <div class="sum">
-  <p>One square image that carries the headline and all three points, with the details in the caption.</p>
-  <div class="spec"><span>1 image</span><span>2000×2000</span><span>LinkedIn</span></div>
- </div>
- <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div>
- <div class="days">
-  <div class="day one" data-day="WED"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img loading="lazy" src="img/r5c/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
-  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/r9/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
- </div>
-</div></section>
+ <section class="band opt" id="fri-facebook"><div class="in">
+  <h3 class="fh">Friday · Facebook <span class="pf">Two options</span></h3>
+  <div class="opts2">
+   <article class="fo" id="fri-album">
+    <h4 class="fh"><em>Option 1</em>Friday · Photo album</h4>
+    <div class="shot alb v"><figure class="pw big" data-k="FRI_01"><img loading="lazy" src="img/r9/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img loading="lazy" src="img/r9/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img loading="lazy" src="img/r9/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img loading="lazy" src="img/r9/FRI_04.jpg" alt="Friday image 4"></figure></div>
+    <div class="sum"><div class="spec"><span>4 images</span><span>Portrait cover 1333×2000</span><span>3 squares 2000×2000</span></div></div>
+   </article>
+   <article class="fo" id="fri-single45">
+    <h4 class="fh"><em>Option 2</em>Friday · Single image 4:5</h4>
+    <div class="shot one tall"><figure class="pw" data-k="FRI_single_4x5" data-only="r8"><img loading="lazy" src="img/r9/FRI_single_4x5.jpg" alt="Friday single 4:5 post for Facebook"></figure></div>
+    <div class="sum"><p>One tall image: one photo, one headline, and three questions with a short line under each.</p><div class="spec"><span>1 image</span><span>1600×2000</span></div></div>
+    <div class="pros"><div><b>Best for</b>A quick, complete message that takes up more of the screen on a phone.</div><div class="c"><b>Keep in mind</b>Each question gets one short line, so more details go in the caption.</div></div>
+   </article>
+  </div>
+ </div></section>
+ <section class="band opt" id="fri-carousel"><div class="in fmt">
+  <div class="tx1"><h3 class="fh">Friday · Carousel 4:5 <span class="pf">Facebook, Instagram</span></h3>
+   <div class="sum"><div class="spec"><span>5 images</span><span>1600×2000 each</span></div></div></div>
+  <div class="shot car" data-d="FRI"><div class="track" tabindex="0" aria-label="Friday slides"></div></div>
+ </div></section>
+ <section class="band opt" id="fri-linkedin"><div class="in fmt">
+  <div class="tx1"><h3 class="fh">Friday · Single image 1:1 <span class="pf">LinkedIn</span></h3>
+   <div class="sum"><div class="spec"><span>1 image</span><span>2000×2000</span></div></div></div>
+  <div class="shot one"><figure class="pw" data-k="FRI_1x1"><img loading="lazy" src="img/r9/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
+ </div></section>
+</section>
+</main>
 
 <section class="band opt cmts" id="comments"><div class="in">
  <h2>Comments</h2>
@@ -323,7 +338,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
    <form class="f" id="gf">
     <label for="gn">Your name</label><input id="gn" maxlength="60" autocomplete="name" placeholder="e.g. Thy">
     <label for="gt">About</label>
-    <select id="gt"><option value="general">General</option><option value="fb1">Facebook option 1 · Photo album</option><option value="fb2">Facebook option 2 · Single image 4:5</option><option value="carousel">Facebook, Instagram · Carousel 4:5</option><option value="linkedin">LinkedIn · Single image 1:1</option></select>
+    <select id="gt"><option value="general">General</option><optgroup label="Wednesday, Dec 16"><option value="wed_fb">Wednesday · Photo album</option><option value="wed_carousel">Wednesday · Carousel 4:5</option><option value="wed_linkedin">Wednesday · Single image 1:1 (LinkedIn)</option></optgroup><optgroup label="Friday, Dec 18"><option value="fri_fb1">Friday · Option 1, Photo album</option><option value="fri_fb2">Friday · Option 2, Single image 4:5</option><option value="fri_carousel">Friday · Carousel 4:5</option><option value="fri_linkedin">Friday · Single image 1:1 (LinkedIn)</option></optgroup></select>
     <label for="gx">Comment</label><textarea id="gx" maxlength="2000" required placeholder="Your feedback"></textarea>
     <div class="fa"><button type="submit" class="pri">Post comment</button></div>
    </form>
@@ -394,13 +409,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const keyFor = (v, k) => v ? v + '_' + k : k;
  const has = (v, f) => f.dataset.only ? v.id === f.dataset.only : !v.days || v.days.includes(f.dataset.k.slice(0, 3)); // data-only: the design exists in that version only
  const keyOf = f => keyFor(VERS.slice(VERS.findIndex(v => v.id === ver)).concat(VERS).find(v => has(v, f)).id, f.dataset.k);
- const shown = f => !(document.body.classList.contains('no-wed') && f.dataset.k.startsWith('WED'));
  const base = k => { const v = verOf(k).id; return v ? k.slice(v.length + 1) : k };
  const srcOf = k => { const v = verOf(k), d = v.dir || v.id; return 'img/' + (d ? d + '/' : '') + (v.files?.[base(k)] || base(k)) + '.jpg' };
  const KEYS = new Set(ALL.flatMap(f => VERS.map(v => keyFor(v.id, f.dataset.k))));
  const DAY = { WED: 'Wednesday', FRI: 'Friday' };
  const label = k => { const [d, a, b] = base(k).split('_'); if (a === 'single') return DAY[d] + ' · single image 4:5'; if (a === '1x1') return DAY[d] + ' · single image 1:1'; if (a === '4x5') return DAY[d] + ' · carousel slide ' + Number(b); return DAY[d] + ' · album image ' + Number(a) };
  const TOPIC = { general: 'General', fb1: 'Facebook option 1 · Photo album', fb2: 'Facebook option 2 · Single image 4:5', carousel: 'Facebook, Instagram · Carousel 4:5', linkedin: 'LinkedIn · Single image 1:1' };
+ document.querySelectorAll('#gt option').forEach(o => TOPIC[o.value] = o.textContent);
  Object.assign(TOPIC, { A: TOPIC.fb1, B: TOPIC.carousel, C: TOPIC.linkedin, D: TOPIC.fb2 }); // letters used by an earlier version of this page
 
  // ---- data: server list + optimistic changes ----
@@ -584,8 +599,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  });
 
  // ---- viewer ----
- // Previous/next skip the hidden posts; a comment can still open one of them.
- function step(d) { let i = cur; do { i = (i + d + ALL.length) % ALL.length } while (!shown(ALL[i]) && i !== cur); if (oneVer && ver !== VERS[0].id) setVer(VERS[0].id); open(i) }
+ function step(d) { const i = (cur + d + ALL.length) % ALL.length; if (oneVer && ver !== VERS[0].id) setVer(VERS[0].id); open(i) }
  function open(i, threadId) {
   cur = (i + ALL.length) % ALL.length;
   const im = ALL[cur].querySelector('img');
@@ -653,6 +667,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  $('#ooff').addEventListener('click', () => { put('cKey', ''); showOwner(); renderAll() });
  addEventListener('hashchange', showOwner);
  showOwner();
+
+ // ---- Wednesday / Friday switch ----
+ const parts = [...document.querySelectorAll('.part')], links = [...document.querySelectorAll('.sw a')];
+ const mark = () => { const on = parts.find(p => { const r = p.getBoundingClientRect(); return r.top <= 120 && r.bottom > 120 }); links.forEach(a => on && a.hash === '#' + on.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) };
+ addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
 
  $('#gn').value = getName();
  setVer(VERS[0].id);
