@@ -214,8 +214,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div>
  <div class="days">
-  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img src="img/r5/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img src="img/r5/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/r5/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/r5/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
-  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/r5/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/r5/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/r5/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/r5/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
+  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img src="img/r5c/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img src="img/r5c/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/r5c/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/r5c/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
+  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/r5c/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/r5c/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/r5c/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/r5c/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
  </div>
 </div></section>
 
@@ -240,8 +240,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div>
  <div class="days">
-  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img src="img/r5/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
-  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/r5/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
+  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img src="img/r5c/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
+  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/r5c/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
  </div>
 </div></section>
 
@@ -302,7 +302,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  // carousels
  document.querySelectorAll('.car').forEach(c => {
   const d = c.dataset.d, t = c.querySelector('.track');
-  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/r5/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
+  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/r5c/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
   const nav = document.createElement('div'); nav.className = 'nav';
   nav.innerHTML = '<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button><span>1 / 5</span>';
   c.appendChild(nav);
@@ -317,14 +317,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
  const ALL = [...document.querySelectorAll('.pw')];
  ALL.forEach(f => f.insertAdjacentHTML('beforeend', '<div class="pins" aria-hidden="true"></div>'));
- // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first.
- const VERS = [{ id: 'r5', name: 'Revised · Dec 17' }, { id: 'r3', name: 'Revised · Dec 16' }, { id: '', name: 'First version' }];
+ // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id.
+ const VERS = [{ id: 'r5', dir: 'r5c', name: 'Revised · Dec 17' }, { id: 'r3', name: 'Revised · Dec 16' }, { id: '', name: 'First version' }];
  let ver = VERS[0].id;
  const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
  const keyFor = (v, k) => v ? v + '_' + k : k;
  const keyOf = f => keyFor(ver, f.dataset.k);
  const base = k => { const v = verOf(k).id; return v ? k.slice(v.length + 1) : k };
- const srcOf = k => { const v = verOf(k).id; return 'img/' + (v ? v + '/' : '') + base(k) + '.jpg' };
+ const srcOf = k => { const v = verOf(k), d = v.dir || v.id; return 'img/' + (d ? d + '/' : '') + base(k) + '.jpg' };
  const KEYS = new Set(ALL.flatMap(f => VERS.map(v => keyFor(v.id, f.dataset.k))));
  const DAY = { WED: 'Wednesday', FRI: 'Friday' };
  const label = k => { const [d, a, b] = base(k).split('_'); if (a === '1x1') return DAY[d] + ' · single image'; if (a === '4x5') return DAY[d] + ' · carousel slide ' + Number(b); return DAY[d] + ' · album image ' + Number(a) };
