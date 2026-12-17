@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social post format proposal</title>
-<meta name="claude:search" content="A client proposal comparing three Facebook post formats for a CPA firm: a 4-image album, a 5-slide 4:5 carousel and a single square image, shown with two upcoming posts and their air dates. Viewers can open any image full size, pin comments to exact spots on the design, reply and resolve threads, or leave general comments. Deep green and white, clean brand layout, like a design review board. A switch shows the latest designs or earlier versions.">
+<meta name="claude:search" content="A client proposal comparing three Facebook post formats for a CPA firm: a 4-image album, a 5-slide 4:5 carousel and a single square image, shown with an upcoming post and its air date, and opened by a short note from the designer. Viewers can open any image full size, pin comments to exact spots on the design, reply and resolve threads, or leave general comments. Deep green and white, clean brand layout, like a design review board. A switch shows the latest designs or earlier versions.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1715);--ink:light-dark(#16211d,#e6eeeb);--mute:light-dark(#5b6b66,#9fb1ab);--line:light-dark(#dfe8e5,#24322e);--soft:light-dark(#edf5f3,#16221f);--g:#0d5743;--teal:#3eb298;--y:#fff56b}
@@ -20,6 +20,10 @@ img{display:block;max-width:100%}
 .top{background:var(--g);color:#fff}
 .top .date{color:var(--y);font-size:15px;font-weight:500;margin-bottom:14px}
 .top .lead{color:#cdeae2;font-size:18px;margin-top:16px;max-width:56ch}
+.hero{display:grid;gap:24px}
+.letter-card{background:#fff;color:#16211d;border-radius:16px;padding:clamp(20px,2.6vw,32px);font-size:16px;line-height:1.55;display:grid;gap:12px;align-content:start}
+.hb .lead{margin-top:0}
+@media(min-width:861px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:20px clamp(28px,5vw,72px)}.letter-card{grid-column:2;grid-row:1/3}}
 .air{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.air div{border-left:3px solid var(--y);padding:4px 0 4px 16px}.air b{display:block;font-size:20px;color:#fff}.air span{color:#cdeae2;font-size:15px}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:40px;border-radius:16px;overflow:hidden;background:#0a4535}
 .pick a{background:#11634d;padding:22px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:14px}
@@ -70,7 +74,7 @@ img{display:block;max-width:100%}
 .chg ul{margin:10px 0 0;padding-left:20px;max-width:75ch}
 .chg li{margin-top:4px}
 .bar .seg{background:rgba(255,255,255,.14)}
-.bar .seg button{color:#fff;font-size:14px;padding:0 12px;min-height:40px}
+.bar .seg button{color:#fff;font-size:14px;line-height:1.2;padding:4px 10px;min-height:40px}
 .bar .seg button[aria-pressed=true]{background:#fff;color:#16211d}
 .pins{position:absolute;inset:0;pointer-events:none}
 .pin{position:absolute;transform:translate(0,-100%);transform-origin:0 100%;min-width:26px;height:26px;padding:0 7px;border-radius:13px 13px 13px 3px;background:var(--y);color:#16211d;font:700 13px/22px "DM Sans",system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -177,23 +181,43 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .track{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
  .track .pw{flex-basis:84%}
  .ver .seg{width:100%}
- .ver .seg button{flex:1;padding:4px 6px;font-size:14px;line-height:1.2}
+ .seg{gap:2px}
+ .ver .seg button,.bar .seg button{flex:1;padding:4px;font-size:13px;line-height:1.2}
  .ver p{display:none}
  .bar{flex-wrap:wrap}
  .bar .seg{order:5;width:100%}
- .bar .seg button{flex:1}
  .days{gap:32px}
  .spec span{font-size:13px;padding:5px 12px}
 }
 @media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
-</style></head><body>
+/* Wednesday is hidden with the "no-wed" class on <body>. Remove the class to show it again (and change "the post below" back to "the two posts below"). */
+.no-wed [data-day=WED]{display:none}
+.no-wed .air,.no-wed .days{grid-template-columns:minmax(0,1fr)}
+@media(min-width:761px){
+ .no-wed .opt:not(.cmts) .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(28px,5vw,72px)}
+ .no-wed .opt:not(.cmts) .in>*{grid-column:1}
+ .no-wed .opt:not(.cmts) .in>.days{grid-column:2;grid-row:1/5;margin-top:0}
+ .no-wed .sum,.no-wed .pros{grid-template-columns:minmax(0,1fr);gap:16px}
+ .no-wed .track .pw{flex-basis:62%}
+ .no-wed .one .pw{max-width:600px}
+}
+</style></head><body class="no-wed">
 
 <header class="band top"><div class="in">
-<p class="date">Proposal · December 14, 2026</p>
-<h1>Three ways to format your social posts</h1>
-<p class="lead">The same content and brand in three formats, shown with the two posts below. Upcoming posts can use all three, depending on the content of each post.</p>
-<div class="air"><div><b>Wednesday, Dec 16, 2026</b><span>Your business has grown. Have your accounting needs changed?</span></div><div><b>Friday, Dec 18, 2026</b><span>Looking for a CPA who understands your HOA?</span></div></div>
-<p class="hint">Tap any image to see it full size and comment right on the design. Or leave a <a href="#comments">general comment</a>.</p>
+<div class="hero">
+<div class="ht"><p class="date">Proposal · December 14, 2026</p>
+<h1>Three ways to format your social posts</h1></div>
+<div class="letter-card">
+<p>Hi Julia and team,</p>
+<p>I went through your previous posts once more and adjusted the designs to fit your brand better.</p>
+<p>Every graphic element here was chosen with care. I followed design and composition principles, and kept the layouts varied so your page does not feel repetitive as people scroll. I also improved the parts that invite people to interact, such as the swipe cue and the call to action.</p>
+<p>I understand that you want to keep things minimal. My goal was to keep them minimal without making them feel too plain. In my experience, the visual is what catches a potential client's eye first, and then the message can do its work.</p>
+<p>I'd love to hear what you think.<br><b>Kim Anh</b></p>
+</div>
+<div class="hb"><p class="lead">The same content and brand in three formats, shown with the post below. Upcoming posts can use all three, depending on the content of each post.</p>
+<div class="air"><div data-day="WED"><b>Wednesday, Dec 16, 2026</b><span>Your business has grown. Have your accounting needs changed?</span></div><div><b>Friday, Dec 18, 2026</b><span>Looking for a CPA who understands your HOA?</span></div></div>
+<p class="hint">Tap any image to see it full size and comment right on the design. Or leave a <a href="#comments">general comment</a>.</p></div>
+</div>
 <nav class="pick">
  <a href="#album"><div class="ic" aria-hidden="true"><i style="flex:2"></i><span style="flex:1;display:grid;gap:4px"><i></i><i></i><i></i></span></div><div class="oh"><span class="letter">A</span><b>Photo album</b></div><span>4 images · one large + three squares</span></a>
  <a href="#carousel"><div class="ic" aria-hidden="true"><i style="flex:4"></i><i style="flex:4"></i><i style="flex:4;opacity:.6"></i><i style="flex:2;opacity:.35"></i></div><div class="oh"><span class="letter">B</span><b>Carousel 4:5</b></div><span>5 vertical slides · one point per slide</span></a>
@@ -201,10 +225,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 </nav>
 </div></header>
 
-<div class="ver"><div class="in"><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r5" aria-pressed="true">Revised · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><p id="vnote"></p></div></div>
+<div class="ver"><div class="in"><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r8" aria-pressed="true">Updated · Dec&nbsp;17</button><button type="button" data-ver="r5" aria-pressed="false">Revised · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><p id="vnote"></p></div></div>
 <section class="band chg" id="changes"><div class="in"><h3>What changed in this revision</h3>
-<ul data-for="r5"><li>Larger text on every image, so it is easier to read on a phone.</li><li>Shorter copy: each image focuses on the key question.</li><li>Smaller photos, so the message comes first.</li></ul>
-<ul data-for="r3" hidden><li>Larger logo on all images.</li><li>Friday cover: headline and questions moved to the top, with a smaller photo. Also applied to the 4:5 and 1:1 covers.</li><li>Wednesday carousel slide 2: more of the secondary teal, less white.</li></ul></div></section>
+<ul data-for="r8"><li>New Friday copy, based on your latest document.</li><li>One visual idea throughout: three questions, three houses.</li><li>Flat brand colors and a cleaner layout, with large text for mobile.</li></ul>
+<ul data-for="r5" hidden><li>Larger text on every image, so it is easier to read on a phone.</li><li>Shorter copy: each image focuses on the key question.</li><li>Smaller photos, so the message comes first.</li></ul>
+<ul data-for="r3" hidden><li>Larger logo on all images.</li><li>Friday cover: headline and questions moved to the top, with a smaller photo. Also applied to the 4:5 and 1:1 covers.</li><li data-day="WED">Wednesday carousel slide 2: more of the secondary teal, less white.</li></ul></div></section>
 
 <section class="band opt" id="album"><div class="in">
  <div class="oh"><span class="letter">A</span><h2>Photo album</h2></div>
@@ -214,8 +239,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div>
  <div class="days">
-  <div class="day"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img src="img/r5c/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img src="img/r5c/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img src="img/r5c/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img src="img/r5c/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
-  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/r5c/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/r5c/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/r5c/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/r5c/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
+  <div class="day" data-day="WED"><h3>Wednesday<small>airs Dec 16 · landscape cover</small></h3><div class="alb h"><figure class="pw big" data-k="WED_01"><img loading="lazy" src="img/r5c/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img loading="lazy" src="img/r5c/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img loading="lazy" src="img/r5c/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img loading="lazy" src="img/r5c/WED_04.jpg" alt="Wednesday image 4"></figure></div></div>
+  <div class="day"><h3>Friday<small>airs Dec 18 · portrait cover</small></h3><div class="alb v"><figure class="pw big" data-k="FRI_01"><img src="img/r8/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img src="img/r8/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img src="img/r8/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img src="img/r8/FRI_04.jpg" alt="Friday image 4"></figure></div></div>
  </div>
 </div></section>
 
@@ -227,7 +252,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>Step-by-step content. The tall format takes the most space in a mobile feed, and the same files work on Instagram.</div><div class="c"><b>Keep in mind</b>Five images per post to produce and review.</div></div>
  <div class="days">
-  <div class="day car" data-d="WED"><h3>Wednesday<small>airs Dec 16</small></h3><div class="track" tabindex="0" aria-label="Wednesday slides"></div></div>
+  <div class="day car" data-d="WED" data-day="WED"><h3>Wednesday<small>airs Dec 16</small></h3><div class="track" tabindex="0" aria-label="Wednesday slides"></div></div>
   <div class="day car" data-d="FRI"><h3>Friday<small>airs Dec 18</small></h3><div class="track" tabindex="0" aria-label="Friday slides"></div></div>
  </div>
 </div></section>
@@ -240,8 +265,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  </div>
  <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div>
  <div class="days">
-  <div class="day one"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img src="img/r5c/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
-  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/r5c/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
+  <div class="day one" data-day="WED"><h3>Wednesday<small>airs Dec 16</small></h3><figure class="pw" data-k="WED_1x1"><img loading="lazy" src="img/r5c/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
+  <div class="day one"><h3>Friday<small>airs Dec 18</small></h3><figure class="pw" data-k="FRI_1x1"><img src="img/r8/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
  </div>
 </div></section>
 
@@ -271,7 +296,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <dialog id="lb" aria-label="Image and comments">
  <div class="vw">
   <div class="stage">
-   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r5" aria-pressed="true">Revised · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
+   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r8" aria-pressed="true">Updated · Dec&nbsp;17</button><button type="button" data-ver="r5" aria-pressed="false">Revised · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
    <div class="cv"><div class="lbw" id="vw"><img id="vi" alt="" draggable="false"><div class="pins" id="vp"></div></div></div>
    <p class="vh" id="vh">Click anywhere on the design to leave a comment.</p>
   </div>
@@ -302,7 +327,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  // carousels
  document.querySelectorAll('.car').forEach(c => {
   const d = c.dataset.d, t = c.querySelector('.track');
-  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/r5c/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
+  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/${d === 'FRI' ? 'r8' : 'r5c'}/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
   const nav = document.createElement('div'); nav.className = 'nav';
   nav.innerHTML = '<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button><span>1 / 5</span>';
   c.appendChild(nav);
@@ -317,12 +342,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
  const ALL = [...document.querySelectorAll('.pw')];
  ALL.forEach(f => f.insertAdjacentHTML('beforeend', '<div class="pins" aria-hidden="true"></div>'));
- // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id.
- const VERS = [{ id: 'r5', dir: 'r5c', name: 'Revised · Dec 17' }, { id: 'r3', name: 'Revised · Dec 16' }, { id: '', name: 'First version' }];
+ // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id. days: posts that version covers; other posts fall back to the next older version.
+ const VERS = [{ id: 'r8', days: ['FRI'], name: 'Updated · Dec 17' }, { id: 'r5', dir: 'r5c', name: 'Revised · Dec 17' }, { id: 'r3', name: 'Revised · Dec 16' }, { id: '', name: 'First version' }];
  let ver = VERS[0].id;
  const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
  const keyFor = (v, k) => v ? v + '_' + k : k;
- const keyOf = f => keyFor(ver, f.dataset.k);
+ const has = (v, f) => !v.days || v.days.includes(f.dataset.k.slice(0, 3));
+ const keyOf = f => keyFor(VERS.slice(VERS.findIndex(v => v.id === ver)).find(v => has(v, f)).id, f.dataset.k);
+ const shown = f => !(document.body.classList.contains('no-wed') && f.dataset.k.startsWith('WED'));
  const base = k => { const v = verOf(k).id; return v ? k.slice(v.length + 1) : k };
  const srcOf = k => { const v = verOf(k), d = v.dir || v.id; return 'img/' + (d ? d + '/' : '') + base(k) + '.jpg' };
  const KEYS = new Set(ALL.flatMap(f => VERS.map(v => keyFor(v.id, f.dataset.k))));
@@ -511,10 +538,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  });
 
  // ---- viewer ----
+ // Previous/next skip the hidden posts; a comment can still open one of them.
+ function step(d) { let i = cur; do { i = (i + d + ALL.length) % ALL.length } while (!shown(ALL[i]) && i !== cur); open(i) }
  function open(i, threadId) {
   cur = (i + ALL.length) % ALL.length;
   const im = ALL[cur].querySelector('img');
   vi.src = srcOf(keyOf(ALL[cur])); vi.alt = im.alt; $('#vt').textContent = label(ALL[cur].dataset.k);
+  lb.querySelectorAll('[data-ver]').forEach(b => b.hidden = !has(VERS.find(v => v.id === b.dataset.ver), ALL[cur]));
   $('#vh').textContent = (touch ? 'Tap' : 'Click') + ' anywhere on the design to leave a comment.';
   B = null; bub.hidden = true; ALL[cur].querySelectorAll('[data-pin]').forEach(p => seen.add(p.dataset.pin));
   pinsFor(keyOf(ALL[cur])).forEach(c => seen.add(c.id));
@@ -522,12 +552,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   if (!lb.open) { try { lb.showModal() } catch (_) {} }
   if (threadId) requestAnimationFrame(() => openThread(threadId));
  }
- $('#vprev').addEventListener('click', () => open(cur - 1));
- $('#vnext').addEventListener('click', () => open(cur + 1));
+ $('#vprev').addEventListener('click', () => step(-1));
+ $('#vnext').addEventListener('click', () => step(1));
  $('#vx').addEventListener('click', () => lb.close());
  lb.addEventListener('cancel', e => { if (B) { e.preventDefault(); closeBub() } });
  lb.addEventListener('close', () => { B = null; bub.hidden = true; cur = -1 });
- lb.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select') || B) return; if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1) });
+ lb.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select') || B) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) });
  $('#vw').addEventListener('click', e => {
   const p = e.target.closest('[data-pin]');
   if (p) { B?.id === p.dataset.pin ? closeBub() : openThread(p.dataset.pin); return }
