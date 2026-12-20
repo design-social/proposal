@@ -208,17 +208,25 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .sw .in{display:flex;gap:8px}
 .sw a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
 .sw a small{font-size:14px;font-weight:500;margin-left:8px}
-.sw a[href="#wednesday"][aria-current]{background:var(--teal);border-color:var(--teal);color:#10211b}
-.sw a[href="#friday"][aria-current]{background:var(--g);border-color:var(--g);color:#fff}
+/* Days rotate three looks: d0 teal, d1 deep green, d2 mint. The switch link takes the colour of its day. */
+.sw a[aria-current]{background:var(--teal);border-color:var(--teal);color:#10211b}
+.sw a:nth-child(2)[aria-current]{background:var(--g);border-color:var(--g);color:#fff}
+.sw a:nth-child(3)[aria-current]{background:light-dark(#d5ebe5,#1d3a33);border-color:var(--teal);color:var(--ink)}
 .sw a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .part{scroll-margin-top:60px}
-.part.fri{background:var(--soft)}
+.part.d1{background:var(--soft)}
 .dh{padding-block:clamp(36px,5vw,60px)}
 .dh h2{font-size:clamp(36px,5.6vw,64px);line-height:1.05}
 .dh p{font-size:clamp(19px,2vw,24px);line-height:1.35;margin-top:12px;max-width:40ch}
-.wed .dh{background:var(--teal);color:#10211b}
-.fri .dh{background:var(--g);color:#fff}
-.fri .dh p{color:#cdeae2}
+.dh p.sub{font-size:clamp(17px,1.6vw,20px);margin-top:6px;opacity:.85}
+.dh p.dn{display:table;font-size:15px;line-height:1.4;margin-top:16px;padding:8px 14px;border-radius:10px;background:var(--y);color:#16211d;max-width:60ch}
+.d0 .dh{background:var(--teal);color:#10211b}
+.d1 .dh{background:var(--g);color:#fff}
+.d1 .dh p{color:#cdeae2}
+.d1 .dh p.dn{color:#16211d}
+.d2 .dh{background:light-dark(#d5ebe5,#1d3a33);color:var(--ink)}
+.hero.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+@media(min-width:761px){.air{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dh+.opt,.chg+.opt{border-top:0}
 .opt .fh{font-size:clamp(26px,3vw,36px);line-height:1.15}
 .opts2 .fh{font-size:clamp(25px,2.6vw,30px);line-height:1.2}
@@ -234,98 +242,134 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .fmt .one .pw{max-width:600px}
 }
 @media(max-width:760px){.fmt .tx1{display:contents}.fmt .shot{order:1}.fmt .sum,.fmt .pros{order:2;margin-top:0}}
-@media(max-width:600px){.sw a{flex:1;padding:0 8px}}
+@media(max-width:600px){.sw a{flex:1;padding:2px 8px;flex-direction:column;line-height:1.15}.sw a small{margin-left:0;font-size:13px}}
 /* Only the latest version is shown with the "one-ver" class on <body>. Remove the class to bring back the version buttons. */
 .one-ver .ver,.one-ver .bar .seg{display:none}
 @media(min-width:861px){.one-ver #vi{max-height:calc(100dvh - 116px)}}
 </style></head><body class="one-ver">
 
 <header class="band top"><div class="in">
-<div class="hero">
-<div class="ht"><p class="date">Proposal · December 14, 2026</p>
-<h1>Four ways to format your social posts</h1></div>
-<div class="letter-card">
-<p>Hi Julia and team,</p>
-<p>I went through your previous posts once more and adjusted the designs to fit your brand better.</p>
-<p>Every graphic element here was chosen with care. I followed design and composition principles, and kept the layouts varied so your page does not feel repetitive as people scroll. I also improved the parts that invite people to interact, such as the swipe cue and the call to action.</p>
-<p>I understand that you want to keep things minimal. My goal was to keep them minimal without making them feel too plain. In my experience, the visual is what catches a potential client's eye first, and then the message can do its work.</p>
-<p>I'd love to hear what you think.<br><b>Kim Anh</b></p>
-</div>
-<div class="hb"><p class="lead">The same content and brand in four formats, shown with the two posts below. Upcoming posts can use any of them, depending on the content of each post.</p>
-<div class="air"><a href="#wednesday"><b>Wednesday, Dec&nbsp;16, 2026</b><span>Your business has grown. Have your accounting needs changed?</span></a><a href="#friday"><b>Friday, Dec&nbsp;18, 2026</b><span>Looking for a CPA who understands your HOA?</span></a></div>
+<div class="hero solo">
+<div class="ht"><p class="date">Proposal · Week of December 21, 2026</p>
+<h1>Your posts for December 21–25</h1></div>
+<div class="hb"><p class="lead">Three posts this week, each in four formats. Upcoming posts can use any of them, depending on the content of each post.</p>
+<div class="air"><a href="#monday"><b>Monday, Dec&nbsp;21</b><span>Holiday office hours</span></a><a href="#wednesday"><b>Wednesday, Dec&nbsp;23</b><span>Did your HOA pay contractors this year?</span></a><a href="#friday"><b>Friday, Dec&nbsp;25</b><span>Merry Christmas</span></a></div>
 <p class="hint">Tap any image to see it full size and comment right on the design. Or leave a <a href="#comments">general comment</a>.</p></div>
 </div>
-<p class="ask">Which option works best for you? Choose one or a mix, and let me know in the comments.</p>
+<p class="ask">Which format works best for each post? Choose one or a mix, and let me know in the comments.</p>
 <nav class="pick" aria-label="Options">
  <div class="grp two"><p>Facebook <small>2 options</small></p><div>
-  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:2"></i><span style="flex:1;display:grid;gap:4px"><i></i><i></i><i></i></span></div><b><em>Option 1</em>Photo album</b><span>4 images · one large + three squares</span><div class="go"><a href="#wed-album" aria-label="Wednesday, photo album">Wednesday</a><a href="#fri-album" aria-label="Friday, photo album">Friday</a></div></div>
-  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:0 0 auto;aspect-ratio:4/5"></i></div><b><em>Option 2</em>Single image 4:5</b><span>1 tall image · three questions at a glance</span><div class="go"><a href="#fri-single45" aria-label="Friday, single image 4:5">Friday only</a></div></div>
+  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:2"></i><span style="flex:1;display:grid;gap:4px"><i></i><i></i><i></i></span></div><b><em>Option 1</em>Photo album</b><span>4 images · one large + three squares</span><div class="go"><a href="#mon-album" aria-label="Monday, photo album">Mon</a><a href="#wed-album" aria-label="Wednesday, photo album">Wed</a><a href="#fri-album" aria-label="Friday, photo album">Fri</a></div></div>
+  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:0 0 auto;aspect-ratio:4/5"></i></div><b><em>Option 2</em>Single image 4:5</b><span>1 tall image · the message at a glance</span><div class="go"><a href="#mon-single45" aria-label="Monday, single image 4:5">Mon</a><a href="#wed-single45" aria-label="Wednesday, single image 4:5">Wed</a><a href="#fri-single45" aria-label="Friday, single image 4:5">Fri</a></div></div>
  </div></div>
  <div class="grp"><p>Facebook, Instagram</p><div>
-  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:4"></i><i style="flex:4"></i><i style="flex:4;opacity:.6"></i><i style="flex:2;opacity:.35"></i></div><b>Carousel 4:5</b><span>5 vertical slides · one point per slide</span><div class="go"><a href="#wed-carousel" aria-label="Wednesday, carousel 4:5">Wednesday</a><a href="#fri-carousel" aria-label="Friday, carousel 4:5">Friday</a></div></div>
+  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:4"></i><i style="flex:4"></i><i style="flex:4;opacity:.6"></i><i style="flex:2;opacity:.35"></i></div><b>Carousel 4:5</b><span>5 vertical slides · one point per slide</span><div class="go"><a href="#mon-carousel" aria-label="Monday, carousel 4:5">Mon</a><a href="#wed-carousel" aria-label="Wednesday, carousel 4:5">Wed</a><a href="#fri-carousel" aria-label="Friday, carousel 4:5">Fri</a></div></div>
  </div></div>
  <div class="grp"><p>LinkedIn</p><div>
-  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:0 0 auto;aspect-ratio:1"></i></div><b>Single image 1:1</b><span>1 square image · the whole message at once</span><div class="go"><a href="#wed-linkedin" aria-label="Wednesday, LinkedIn single image 1:1">Wednesday</a><a href="#fri-linkedin" aria-label="Friday, LinkedIn single image 1:1">Friday</a></div></div>
+  <div class="cd"><div class="ic" aria-hidden="true"><i style="flex:0 0 auto;aspect-ratio:1"></i></div><b>Single image 1:1</b><span>1 square image · the whole message at once</span><div class="go"><a href="#mon-linkedin" aria-label="Monday, LinkedIn single image 1:1">Mon</a><a href="#wed-linkedin" aria-label="Wednesday, LinkedIn single image 1:1">Wed</a><a href="#fri-linkedin" aria-label="Friday, LinkedIn single image 1:1">Fri</a></div></div>
  </div></div>
 </nav>
 </div></header>
 
-<nav class="sw" aria-label="Posts by day"><div class="in"><a href="#wednesday">Wednesday<small>Dec 16</small></a><a href="#friday">Friday<small>Dec 18</small></a></div></nav>
-<div class="ver"><div class="in"><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r8" aria-pressed="true">Revised · Dec&nbsp;17</button><button type="button" data-ver="r5" aria-pressed="false">Earlier · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><p id="vnote"></p></div></div>
+<nav class="sw" aria-label="Posts by day"><div class="in"><a href="#monday">Mon<small>Dec 21</small></a><a href="#wednesday">Wed<small>Dec 23</small></a><a href="#friday">Fri<small>Dec 25</small></a></div></nav>
+<div class="ver"><div class="in"><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="" aria-pressed="true">Dec 21</button></div><p id="vnote"></p></div></div>
 <main>
-<section class="part wed" id="wednesday">
- <header class="band dh"><div class="in"><h2>Wednesday, Dec 16, 2026</h2><p>Your business has grown. Have your accounting needs changed?</p></div></header>
- <section class="band opt" id="wed-album"><div class="in fmt">
-  <div class="tx1"><h3 class="fh">Wednesday · Photo album <span class="pf">Facebook</span></h3>
-   <div class="sum"><p>A strong cover photo with three supporting images. Facebook shows all four together as a grid in the feed.</p><div class="spec"><span>4 images</span><span>Landscape cover 2000×1333</span><span>3 squares 2000×2000</span></div></div>
-   <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped. The cover can be landscape or portrait.</div></div></div>
-  <div class="shot alb h"><figure class="pw big" data-k="WED_01"><img loading="lazy" src="img/r5c/WED_01.jpg" alt="Wednesday album cover: Your business has grown"></figure><figure class="pw" data-k="WED_02"><img loading="lazy" src="img/r5c/WED_02.jpg" alt="Wednesday image 2"></figure><figure class="pw" data-k="WED_03"><img loading="lazy" src="img/r5c/WED_03.jpg" alt="Wednesday image 3"></figure><figure class="pw" data-k="WED_04"><img loading="lazy" src="img/r5c/WED_04.jpg" alt="Wednesday image 4"></figure></div>
+<section class="part d0" id="monday">
+ <header class="band dh"><div class="in"><h2>Monday, Dec 21, 2026</h2><p>Holiday office hours</p><p class="sub">We’re closed Dec 24, Dec 25 and Jan 1.</p></div></header>
+ <section class="band opt" id="mon-facebook"><div class="in">
+  <h3 class="fh">Monday · Facebook <span class="pf">Two options</span></h3>
+  <div class="opts2">
+   <article class="fo" id="mon-album">
+    <h4 class="fh"><em>Option 1</em>Monday · Photo album</h4>
+    <div class="shot alb v"><figure class="pw" data-k="MON_01"><img loading="lazy" src="img/r10/MON_01.jpg" alt="Monday album cover: Holiday office hours"></figure><figure class="pw" data-k="MON_02"><img loading="lazy" src="img/r10/MON_02.jpg" alt="Monday album image 2"></figure><figure class="pw" data-k="MON_03"><img loading="lazy" src="img/r10/MON_03.jpg" alt="Monday album image 3"></figure><figure class="pw" data-k="MON_04"><img loading="lazy" src="img/r10/MON_04.jpg" alt="Monday album image 4"></figure></div>
+    <div class="sum"><p>A strong cover photo with three supporting images. Facebook shows all four together as a grid in the feed.</p><div class="spec"><span>4 images</span><span>Portrait cover 1333×2000</span><span>3 squares 2000×2000</span></div></div>
+    <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped.</div></div>
+   </article>
+   <article class="fo" id="mon-single45">
+    <h4 class="fh"><em>Option 2</em>Monday · Single image 4:5</h4>
+    <div class="shot one tall"><figure class="pw" data-k="MON_single_4x5"><img loading="lazy" src="img/r10/MON_single_4x5.jpg" alt="Monday single 4:5 post for Facebook"></figure></div>
+    <div class="sum"><p>One tall image with the headline and the key points.</p><div class="spec"><span>1 image</span><span>1600×2000</span></div></div>
+    <div class="pros"><div><b>Best for</b>A quick, complete message that takes up more of the screen on a phone.</div><div class="c"><b>Keep in mind</b>Details go in the caption.</div></div>
+   </article>
+  </div>
+ </div></section>
+ <section class="band opt" id="mon-carousel"><div class="in fmt">
+  <div class="tx1"><h3 class="fh">Monday · Carousel 4:5 <span class="pf">Facebook, Instagram</span></h3>
+   <div class="sum"><p>Five tall slides: a cover, three points, and a closing slide. Readers move through it one point at a time.</p><div class="spec"><span>5 images</span><span>1600×2000 each</span></div></div>
+   <div class="pros"><div><b>Best for</b>Step-by-step content. The tall format takes the most space in a mobile feed, and the same files work on Instagram.</div><div class="c"><b>Keep in mind</b>Five images per post to produce and review.</div></div></div>
+  <div class="shot car" data-d="MON"><div class="track" tabindex="0" aria-label="Monday slides"></div></div>
+ </div></section>
+ <section class="band opt" id="mon-linkedin"><div class="in fmt">
+  <div class="tx1"><h3 class="fh">Monday · Single image 1:1 <span class="pf">LinkedIn</span></h3>
+   <div class="sum"><p>One square image that carries the whole message, with the details in the caption.</p><div class="spec"><span>1 image</span><span>2000×2000</span></div></div>
+   <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div></div>
+  <div class="shot one"><figure class="pw" data-k="MON_1x1"><img loading="lazy" src="img/r10/MON_1x1.jpg" alt="Monday single square post"></figure></div>
+ </div></section>
+</section>
+
+<section class="part d1" id="wednesday">
+ <header class="band dh"><div class="in"><h2>Wednesday, Dec 23, 2026</h2><p>Did your HOA pay contractors this year?</p><p class="sub">Don’t wait until January to find the W-9s.</p><p class="dn">Based on the draft in your document. Please have the CPA confirm the content before it is posted.</p></div></header>
+ <section class="band opt" id="wed-facebook"><div class="in">
+  <h3 class="fh">Wednesday · Facebook <span class="pf">Two options</span></h3>
+  <div class="opts2">
+   <article class="fo" id="wed-album">
+    <h4 class="fh"><em>Option 1</em>Wednesday · Photo album</h4>
+    <div class="shot alb v"><figure class="pw" data-k="WED_01"><img loading="lazy" src="img/r10/WED_01.jpg" alt="Wednesday album cover: Did your HOA pay contractors this year?"></figure><figure class="pw" data-k="WED_02"><img loading="lazy" src="img/r10/WED_02.jpg" alt="Wednesday album image 2"></figure><figure class="pw" data-k="WED_03"><img loading="lazy" src="img/r10/WED_03.jpg" alt="Wednesday album image 3"></figure><figure class="pw" data-k="WED_04"><img loading="lazy" src="img/r10/WED_04.jpg" alt="Wednesday album image 4"></figure></div>
+    <div class="sum"><div class="spec"><span>4 images</span><span>Portrait cover 1333×2000</span><span>3 squares 2000×2000</span></div></div>
+    
+   </article>
+   <article class="fo" id="wed-single45">
+    <h4 class="fh"><em>Option 2</em>Wednesday · Single image 4:5</h4>
+    <div class="shot one tall"><figure class="pw" data-k="WED_single_4x5"><img loading="lazy" src="img/r10/WED_single_4x5.jpg" alt="Wednesday single 4:5 post for Facebook"></figure></div>
+    <div class="sum"><div class="spec"><span>1 image</span><span>1600×2000</span></div></div>
+    
+   </article>
+  </div>
  </div></section>
  <section class="band opt" id="wed-carousel"><div class="in fmt">
   <div class="tx1"><h3 class="fh">Wednesday · Carousel 4:5 <span class="pf">Facebook, Instagram</span></h3>
-   <div class="sum"><p>Five tall slides: cover, three questions, call to action. Readers move through it one point at a time.</p><div class="spec"><span>5 images</span><span>1600×2000 each</span></div></div>
-   <div class="pros"><div><b>Best for</b>Step-by-step content. The tall format takes the most space in a mobile feed, and the same files work on Instagram.</div><div class="c"><b>Keep in mind</b>Five images per post to produce and review.</div></div></div>
+   <div class="sum"><div class="spec"><span>5 images</span><span>1600×2000 each</span></div></div>
+   </div>
   <div class="shot car" data-d="WED"><div class="track" tabindex="0" aria-label="Wednesday slides"></div></div>
  </div></section>
  <section class="band opt" id="wed-linkedin"><div class="in fmt">
   <div class="tx1"><h3 class="fh">Wednesday · Single image 1:1 <span class="pf">LinkedIn</span></h3>
-   <div class="sum"><p>One square image that carries the headline and all three points, with the details in the caption.</p><div class="spec"><span>1 image</span><span>2000×2000</span></div></div>
-   <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div></div>
-  <div class="shot one"><figure class="pw" data-k="WED_1x1"><img loading="lazy" src="img/r5c/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
+   <div class="sum"><div class="spec"><span>1 image</span><span>2000×2000</span></div></div>
+   </div>
+  <div class="shot one"><figure class="pw" data-k="WED_1x1"><img loading="lazy" src="img/r10/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
  </div></section>
 </section>
 
-<section class="part fri" id="friday">
- <header class="band dh"><div class="in"><h2>Friday, Dec 18, 2026</h2><p>Looking for a CPA who understands your HOA?</p></div></header>
- <section class="band chg" id="changes"><div class="in"><h3>What changed for Friday in this revision</h3>
-<ul data-for="r8"><li>New Friday copy, based on your latest document.</li><li>One visual idea throughout: three questions, three houses.</li><li>Soft green gradients and a cleaner layout, with large text for mobile.</li><li>The square image now has a short line under each question, for LinkedIn.</li><li>New for Facebook: a second option, a single 4:5 image.</li></ul>
-<ul data-for="r5" hidden><li>Larger text on every image, so it is easier to read on a phone.</li><li>Shorter copy: each image focuses on the key question.</li><li>Smaller photos, so the message comes first.</li></ul>
-<ul data-for="r3" hidden><li>Larger logo on all images.</li><li>Friday cover: headline and questions moved to the top, with a smaller photo. Also applied to the 4:5 and 1:1 covers.</li><li data-day="WED">Wednesday carousel slide 2: more of the secondary teal, less white.</li></ul></div></section>
+<section class="part d2" id="friday">
+ <header class="band dh"><div class="in"><h2>Friday, Dec 25, 2026</h2><p>Merry Christmas</p><p class="sub">A Christmas greeting from all of us.</p></div></header>
  <section class="band opt" id="fri-facebook"><div class="in">
   <h3 class="fh">Friday · Facebook <span class="pf">Two options</span></h3>
   <div class="opts2">
    <article class="fo" id="fri-album">
     <h4 class="fh"><em>Option 1</em>Friday · Photo album</h4>
-    <div class="shot alb v"><figure class="pw big" data-k="FRI_01"><img loading="lazy" src="img/r9/FRI_01.jpg" alt="Friday album cover: Looking for a CPA who understands your HOA"></figure><figure class="pw" data-k="FRI_02"><img loading="lazy" src="img/r9/FRI_02.jpg" alt="Friday image 2"></figure><figure class="pw" data-k="FRI_03"><img loading="lazy" src="img/r9/FRI_03.jpg" alt="Friday image 3"></figure><figure class="pw" data-k="FRI_04"><img loading="lazy" src="img/r9/FRI_04.jpg" alt="Friday image 4"></figure></div>
+    <div class="shot alb v"><figure class="pw" data-k="FRI_01"><img loading="lazy" src="img/r10/FRI_01.jpg" alt="Friday album cover: Merry Christmas"></figure><figure class="pw" data-k="FRI_02"><img loading="lazy" src="img/r10/FRI_02.jpg" alt="Friday album image 2"></figure><figure class="pw" data-k="FRI_03"><img loading="lazy" src="img/r10/FRI_03.jpg" alt="Friday album image 3"></figure><figure class="pw" data-k="FRI_04"><img loading="lazy" src="img/r10/FRI_04.jpg" alt="Friday album image 4"></figure></div>
     <div class="sum"><div class="spec"><span>4 images</span><span>Portrait cover 1333×2000</span><span>3 squares 2000×2000</span></div></div>
+    
    </article>
    <article class="fo" id="fri-single45">
     <h4 class="fh"><em>Option 2</em>Friday · Single image 4:5</h4>
-    <div class="shot one tall"><figure class="pw" data-k="FRI_single_4x5" data-only="r8"><img loading="lazy" src="img/r9/FRI_single_4x5.jpg" alt="Friday single 4:5 post for Facebook"></figure></div>
-    <div class="sum"><p>One tall image: one photo, one headline, and three questions with a short line under each.</p><div class="spec"><span>1 image</span><span>1600×2000</span></div></div>
-    <div class="pros"><div><b>Best for</b>A quick, complete message that takes up more of the screen on a phone.</div><div class="c"><b>Keep in mind</b>Each question gets one short line, so more details go in the caption.</div></div>
+    <div class="shot one tall"><figure class="pw" data-k="FRI_single_4x5"><img loading="lazy" src="img/r10/FRI_single_4x5.jpg" alt="Friday single 4:5 post for Facebook"></figure></div>
+    <div class="sum"><div class="spec"><span>1 image</span><span>1600×2000</span></div></div>
+    
    </article>
   </div>
  </div></section>
  <section class="band opt" id="fri-carousel"><div class="in fmt">
   <div class="tx1"><h3 class="fh">Friday · Carousel 4:5 <span class="pf">Facebook, Instagram</span></h3>
-   <div class="sum"><div class="spec"><span>5 images</span><span>1600×2000 each</span></div></div></div>
+   <div class="sum"><div class="spec"><span>5 images</span><span>1600×2000 each</span></div></div>
+   </div>
   <div class="shot car" data-d="FRI"><div class="track" tabindex="0" aria-label="Friday slides"></div></div>
  </div></section>
  <section class="band opt" id="fri-linkedin"><div class="in fmt">
   <div class="tx1"><h3 class="fh">Friday · Single image 1:1 <span class="pf">LinkedIn</span></h3>
-   <div class="sum"><div class="spec"><span>1 image</span><span>2000×2000</span></div></div></div>
-  <div class="shot one"><figure class="pw" data-k="FRI_1x1"><img loading="lazy" src="img/r9/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
+   <div class="sum"><div class="spec"><span>1 image</span><span>2000×2000</span></div></div>
+   </div>
+  <div class="shot one"><figure class="pw" data-k="FRI_1x1"><img loading="lazy" src="img/r10/FRI_1x1.jpg" alt="Friday single square post"></figure></div>
  </div></section>
 </section>
 </main>
@@ -338,7 +382,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
    <form class="f" id="gf">
     <label for="gn">Your name</label><input id="gn" maxlength="60" autocomplete="name" placeholder="e.g. Thy">
     <label for="gt">About</label>
-    <select id="gt"><option value="general">General</option><optgroup label="Wednesday, Dec 16"><option value="wed_fb">Wednesday · Photo album</option><option value="wed_carousel">Wednesday · Carousel 4:5</option><option value="wed_linkedin">Wednesday · Single image 1:1 (LinkedIn)</option></optgroup><optgroup label="Friday, Dec 18"><option value="fri_fb1">Friday · Option 1, Photo album</option><option value="fri_fb2">Friday · Option 2, Single image 4:5</option><option value="fri_carousel">Friday · Carousel 4:5</option><option value="fri_linkedin">Friday · Single image 1:1 (LinkedIn)</option></optgroup></select>
+    <select id="gt"><option value="general">General</option><optgroup label="Monday, Dec 21"><option value="mon_fb1">Monday · Option 1, Photo album</option><option value="mon_fb2">Monday · Option 2, Single image 4:5</option><option value="mon_carousel">Monday · Carousel 4:5</option><option value="mon_linkedin">Monday · Single image 1:1 (LinkedIn)</option></optgroup><optgroup label="Wednesday, Dec 23"><option value="wed_fb1">Wednesday · Option 1, Photo album</option><option value="wed_fb2">Wednesday · Option 2, Single image 4:5</option><option value="wed_carousel">Wednesday · Carousel 4:5</option><option value="wed_linkedin">Wednesday · Single image 1:1 (LinkedIn)</option></optgroup><optgroup label="Friday, Dec 25"><option value="fri_fb1">Friday · Option 1, Photo album</option><option value="fri_fb2">Friday · Option 2, Single image 4:5</option><option value="fri_carousel">Friday · Carousel 4:5</option><option value="fri_linkedin">Friday · Single image 1:1 (LinkedIn)</option></optgroup></select>
     <label for="gx">Comment</label><textarea id="gx" maxlength="2000" required placeholder="Your feedback"></textarea>
     <div class="fa"><button type="submit" class="pri">Post comment</button></div>
    </form>
@@ -355,7 +399,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <dialog id="lb" aria-label="Image and comments">
  <div class="vw">
   <div class="stage">
-   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="r8" aria-pressed="true">Revised · Dec&nbsp;17</button><button type="button" data-ver="r5" aria-pressed="false">Earlier · Dec&nbsp;17</button><button type="button" data-ver="r3" aria-pressed="false">Revised · Dec&nbsp;16</button><button type="button" data-ver="" aria-pressed="false">First version</button></div><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
+   <div class="bar"><button type="button" class="ib" id="vprev" aria-label="Previous image">‹</button><button type="button" class="ib" id="vnext" aria-label="Next image">›</button><span class="t" id="vt"></span><div class="seg" role="group" aria-label="Design version"><button type="button" data-ver="" aria-pressed="true">Dec 21</button></div><button type="button" class="ib x" id="vx" aria-label="Close">×</button></div>
    <div class="cv"><div class="lbw" id="vw"><img id="vi" alt="" draggable="false"><div class="pins" id="vp"></div></div></div>
    <p class="vh" id="vh">Click anywhere on the design to leave a comment.</p>
   </div>
@@ -372,7 +416,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <script>
 {
  const API = 'https://script.google.com/macros/s/AKfycbwiT2ubrHFWljyqWKuTPnxsuuFkw9I1UkzisHYKiMeWrd82aVzgq3YowDqOOIbdaa05bA/exec';
- const PAGE = 'thy-nguyen-cpa-2026-12-14';
+ const PAGE = 'thy-nguyen-cpa-2026-12-21';
 
  const $ = s => document.querySelector(s);
  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -383,10 +427,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const getName = () => get('cName');
  const touch = matchMedia('(hover: none)').matches;
 
+ // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id. days: posts that version covers; other posts fall back to the next older version. files: image names that replace the default one.
+ const VERS = [{ id: '', dir: 'r10', name: 'Dec 21' }];
+ let ver = VERS[0].id;
+ const oneVer = document.body.classList.contains('one-ver');
+ const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
+ const keyFor = (v, k) => v ? v + '_' + k : k;
+ const base = k => { const v = verOf(k).id; return v ? k.slice(v.length + 1) : k };
+ const srcOf = k => { const v = verOf(k), d = v.dir || v.id; return 'img/' + (d ? d + '/' : '') + (v.files?.[base(k)] || base(k)) + '.jpg' };
+ const DAY = { MON: 'Monday', WED: 'Wednesday', FRI: 'Friday' };
+
  // carousels
  document.querySelectorAll('.car').forEach(c => {
   const d = c.dataset.d, t = c.querySelector('.track');
-  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="img/${d === 'FRI' ? 'r9' : 'r5c'}/${d}_4x5_0${i}.jpg" alt="${d==='WED'?'Wednesday':'Friday'} slide ${i} of 5" loading="lazy"></figure>`).join('');
+  t.innerHTML = [1,2,3,4,5].map(i => `<figure class="pw" data-k="${d}_4x5_0${i}"><img src="${srcOf(d + '_4x5_0' + i)}" alt="${DAY[d]} slide ${i} of 5" loading="lazy"></figure>`).join('');
   const nav = document.createElement('div'); nav.className = 'nav';
   nav.innerHTML = '<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button><span>1 / 5</span>';
   c.appendChild(nav);
@@ -401,18 +455,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
  const ALL = [...document.querySelectorAll('.pw')];
  ALL.forEach(f => f.insertAdjacentHTML('beforeend', '<div class="pins" aria-hidden="true"></div>'));
- // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id. days: posts that version covers; other posts fall back to the next older version. files: image names that replace the default one.
- const VERS = [{ id: 'r8', dir: 'r9', days: ['FRI'], name: 'Revised · Dec 17' }, { id: 'r5', dir: 'r5c', name: 'Earlier · Dec 17' }, { id: 'r3', name: 'Revised · Dec 16' }, { id: '', name: 'First version' }];
- let ver = VERS[0].id;
- const oneVer = document.body.classList.contains('one-ver');
- const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
- const keyFor = (v, k) => v ? v + '_' + k : k;
  const has = (v, f) => f.dataset.only ? v.id === f.dataset.only : !v.days || v.days.includes(f.dataset.k.slice(0, 3)); // data-only: the design exists in that version only
  const keyOf = f => keyFor(VERS.slice(VERS.findIndex(v => v.id === ver)).concat(VERS).find(v => has(v, f)).id, f.dataset.k);
- const base = k => { const v = verOf(k).id; return v ? k.slice(v.length + 1) : k };
- const srcOf = k => { const v = verOf(k), d = v.dir || v.id; return 'img/' + (d ? d + '/' : '') + (v.files?.[base(k)] || base(k)) + '.jpg' };
  const KEYS = new Set(ALL.flatMap(f => VERS.map(v => keyFor(v.id, f.dataset.k))));
- const DAY = { WED: 'Wednesday', FRI: 'Friday' };
  const label = k => { const [d, a, b] = base(k).split('_'); if (a === 'single') return DAY[d] + ' · single image 4:5'; if (a === '1x1') return DAY[d] + ' · single image 1:1'; if (a === '4x5') return DAY[d] + ' · carousel slide ' + Number(b); return DAY[d] + ' · album image ' + Number(a) };
  const TOPIC = { general: 'General', fb1: 'Facebook option 1 · Photo album', fb2: 'Facebook option 2 · Single image 4:5', carousel: 'Facebook, Instagram · Carousel 4:5', linkedin: 'LinkedIn · Single image 1:1' };
  document.querySelectorAll('#gt option').forEach(o => TOPIC[o.value] = o.textContent);
@@ -584,14 +629,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   ver = v;
   ALL.forEach(f => { const im = f.querySelector('img'), src = srcOf(keyOf(f)); if (im.getAttribute('src') !== src) im.src = src });
   document.querySelectorAll('[data-ver]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ver === ver)));
-  $('#vnote').textContent = ver === VERS[0].id ? 'Showing the latest designs. Earlier pinned comments stay on the version they were made on.' : 'Showing an earlier version, with the comments pinned to it.';
-  $('#changes').hidden = !ver;
+  const vn = $('#vnote'); if (vn) vn.textContent = ver === VERS[0].id ? 'Showing the latest designs. Earlier pinned comments stay on the version they were made on.' : 'Showing an earlier version, with the comments pinned to it.';
+  const chg = $('#changes'); if (chg) chg.hidden = !ver;
   document.querySelectorAll('#changes [data-for]').forEach(u => u.hidden = u.dataset.for !== ver);
   renderThumbs();
  }
  document.addEventListener('click', e => {
   const b = e.target.closest('[data-ver]'); if (!b || b.dataset.ver === ver) return;
-  const bar = $('.ver'), inView = !lb.open && bar.getBoundingClientRect().top <= 0;
+  const bar = $('.ver'), inView = !lb.open && bar && bar.getBoundingClientRect().top <= 0;
   const ref = inView ? [...document.querySelectorAll('.opt')].find(o => o.getBoundingClientRect().bottom > 80) : null, y = ref?.getBoundingClientRect().top;
   setVer(b.dataset.ver);
   if (ref) scrollBy({ top: ref.getBoundingClientRect().top - y, behavior: 'instant' });
@@ -668,7 +713,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  addEventListener('hashchange', showOwner);
  showOwner();
 
- // ---- Wednesday / Friday switch ----
+ // ---- day switch ----
  const parts = [...document.querySelectorAll('.part')], links = [...document.querySelectorAll('.sw a')];
  const mark = () => { const on = parts.find(p => { const r = p.getBoundingClientRect(); return r.top <= 120 && r.bottom > 120 }); links.forEach(a => on && a.hash === '#' + on.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) };
  addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
