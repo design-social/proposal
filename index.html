@@ -281,7 +281,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <div class="opts2">
    <article class="fo" id="mon-album">
     <h4 class="fh"><em>Option 1</em>Monday · Photo album</h4>
-    <div class="shot alb v"><figure class="pw big" data-k="MON_01"><img loading="lazy" src="img/r10/MON_01.jpg" alt="Monday album cover: Holiday office hours"></figure><figure class="pw" data-k="MON_02"><img loading="lazy" src="img/r10/MON_02.jpg" alt="Monday album image 2"></figure><figure class="pw" data-k="MON_03"><img loading="lazy" src="img/r10/MON_03.jpg" alt="Monday album image 3"></figure><figure class="pw" data-k="MON_04"><img loading="lazy" src="img/r10/MON_04.jpg" alt="Monday album image 4"></figure></div>
+    <div class="shot alb v"><figure class="pw big" data-k="MON_01"><img loading="lazy" src="img/r10/MON_01.jpg" alt="Monday album cover: Holiday office hours"></figure><figure class="pw" data-k="MON_02"><img loading="lazy" src="img/r10/MON_02_v2.jpg" alt="Monday album image 2"></figure><figure class="pw" data-k="MON_03"><img loading="lazy" src="img/r10/MON_03_v2.jpg" alt="Monday album image 3"></figure><figure class="pw" data-k="MON_04"><img loading="lazy" src="img/r10/MON_04.jpg" alt="Monday album image 4"></figure></div>
     <div class="sum"><p>A strong cover photo with three supporting images. Facebook shows all four together as a grid in the feed.</p><div class="spec"><span>4 images</span><span>Portrait cover 1333×2000</span><span>3 squares 2000×2000</span></div></div>
     <div class="pros"><div><b>Best for</b>Telling a full story at a glance, with photography leading.</div><div class="c"><b>Keep in mind</b>Images 2–4 appear small in the grid until tapped.</div></div>
    </article>
@@ -428,7 +428,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const touch = matchMedia('(hover: none)').matches;
 
  // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id. days: posts that version covers; other posts fall back to the next older version. files: image names that replace the default one.
- const VERS = [{ id: '', dir: 'r10', name: 'Dec 21' }];
+ const VERS = [{ id: '', dir: 'r10', name: 'Dec 21', files: {'MON_02':'MON_02_v2','MON_03':'MON_03_v2'} }];
  let ver = VERS[0].id;
  const oneVer = document.body.classList.contains('one-ver');
  const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
