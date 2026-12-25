@@ -347,7 +347,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <div class="opts2">
    <article class="fo" id="fri-album">
     <h4 class="fh"><em>Option 1</em>Friday · Photo album</h4>
-    <div class="shot alb v"><figure class="pw big" data-k="FRI_01"><img loading="lazy" src="img/r10b/FRI_01_v3.jpg" alt="Friday album cover: Merry Christmas"></figure><figure class="pw" data-k="FRI_02"><img loading="lazy" src="img/r10b/FRI_02_v3.jpg" alt="Friday album image 2"></figure><figure class="pw" data-k="FRI_03"><img loading="lazy" src="img/r10b/FRI_03_v3.jpg" alt="Friday album image 3"></figure><figure class="pw" data-k="FRI_04"><img loading="lazy" src="img/r10b/FRI_04_v3.jpg" alt="Friday album image 4"></figure></div>
+    <div class="shot alb v"><figure class="pw big" data-k="FRI_01"><img loading="lazy" src="img/r10b/FRI_01_v3.jpg" alt="Friday album cover: Merry Christmas"></figure><figure class="pw" data-k="FRI_02"><img loading="lazy" src="img/r10b/FRI_02_v3.jpg" alt="Friday album image 2"></figure><figure class="pw" data-k="FRI_03"><img loading="lazy" src="img/r10b/FRI_03_v3.jpg" alt="Friday album image 3"></figure><figure class="pw" data-k="FRI_04"><img loading="lazy" src="img/r10b/FRI_04_v4.jpg" alt="Friday album image 4"></figure></div>
     <div class="sum"><div class="spec"><span>4 images</span><span>Portrait cover 1333×2000</span><span>3 squares 2000×2000</span></div></div>
     
    </article>
@@ -428,7 +428,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const touch = matchMedia('(hover: none)').matches;
 
  // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id. days: posts that version covers; other posts fall back to the next older version. files: image names that replace the default one.
- const VERS = [{ id: '', dir: 'r10b', name: 'Dec 21', files: {'FRI_01':'FRI_01_v3','FRI_02':'FRI_02_v3','FRI_03':'FRI_03_v3','FRI_04':'FRI_04_v3','FRI_1x1':'FRI_1x1_v2'} }];
+ const VERS = [{ id: '', dir: 'r10b', name: 'Dec 21', files: {'FRI_01':'FRI_01_v3','FRI_02':'FRI_02_v3','FRI_03':'FRI_03_v3','FRI_04':'FRI_04_v4','FRI_1x1':'FRI_1x1_v2'} }];
  let ver = VERS[0].id;
  const oneVer = document.body.classList.contains('one-ver');
  const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
