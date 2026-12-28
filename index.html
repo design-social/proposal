@@ -310,7 +310,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <div class="tx1"><h3 class="fh">Monday · Single image 1:1 <span class="pf">LinkedIn</span></h3>
    <div class="sum"><p>One square image that carries the whole message, with the details in the caption.</p><div class="spec"><span>1 image</span><span>2000×2000</span></div></div>
    <div class="pros"><div><b>Best for</b>A quick, complete message. Fastest to review and approve.</div><div class="c"><b>Keep in mind</b>Less room for photos and visuals; text is kept short.</div></div></div>
-  <div class="shot one"><figure class="pw" data-k="MON_1x1"><img loading="lazy" src="img/r19/MON_1x1.jpg" alt="Monday single square post"></figure></div>
+  <div class="shot one"><figure class="pw" data-k="MON_1x1"><img loading="lazy" src="img/r19/MON_1x1_v2.jpg" alt="Monday single square post"></figure></div>
  </div></section>
 </section>
 
@@ -435,7 +435,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const touch = matchMedia('(hover: none)').matches;
 
  // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id. days: posts that version covers; other posts fall back to the next older version. files: image names that replace the default one.
- const VERS = [{ id: '', dir: 'r19', name: 'Dec 28', files: {} }];
+ const VERS = [{ id: '', dir: 'r19', name: 'Dec 28', files: {'MON_1x1':'MON_1x1_v2'} }];
  let ver = VERS[0].id;
  const oneVer = document.body.classList.contains('one-ver');
  const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
