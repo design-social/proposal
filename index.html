@@ -321,13 +321,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <div class="opts2">
    <article class="fo" id="wed-album">
     <h4 class="fh"><em>Option 1</em>Wednesday · Photo album</h4>
-    <div class="shot alb v"><figure class="pw big" data-k="WED_01"><img loading="lazy" src="img/r25/WED_01.jpg" alt="Wednesday album cover: Planning Accounting Support for the New Year"></figure><figure class="pw" data-k="WED_02"><img loading="lazy" src="img/r25/WED_02.jpg" alt="Wednesday album image 2"></figure><figure class="pw" data-k="WED_03"><img loading="lazy" src="img/r25/WED_03.jpg" alt="Wednesday album image 3"></figure><figure class="pw" data-k="WED_04"><img loading="lazy" src="img/r25/WED_04.jpg" alt="Wednesday album image 4"></figure></div>
+    <div class="shot alb v"><figure class="pw big" data-k="WED_01"><img loading="lazy" src="img/r25/WED_01_v2.jpg" alt="Wednesday album cover: Planning Accounting Support for the New Year"></figure><figure class="pw" data-k="WED_02"><img loading="lazy" src="img/r25/WED_02_v2.jpg" alt="Wednesday album image 2"></figure><figure class="pw" data-k="WED_03"><img loading="lazy" src="img/r25/WED_03_v2.jpg" alt="Wednesday album image 3"></figure><figure class="pw" data-k="WED_04"><img loading="lazy" src="img/r25/WED_04_v2.jpg" alt="Wednesday album image 4"></figure></div>
     <div class="sum"><div class="spec"><span>4 images</span><span>Portrait cover 1333×2000</span><span>3 squares 2000×2000</span></div></div>
     
    </article>
    <article class="fo" id="wed-single45">
     <h4 class="fh"><em>Option 2</em>Wednesday · Single image 4:5</h4>
-    <div class="shot one tall"><figure class="pw" data-k="WED_single_4x5"><img loading="lazy" src="img/r25/WED_single_4x5.jpg" alt="Wednesday single 4:5 post for Facebook"></figure></div>
+    <div class="shot one tall"><figure class="pw" data-k="WED_single_4x5"><img loading="lazy" src="img/r25/WED_single_4x5_v2.jpg" alt="Wednesday single 4:5 post for Facebook"></figure></div>
     <div class="sum"><div class="spec"><span>1 image</span><span>1600×2000</span></div></div>
     
    </article>
@@ -343,7 +343,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <div class="tx1"><h3 class="fh">Wednesday · Single image 1:1 <span class="pf">LinkedIn</span></h3>
    <div class="sum"><div class="spec"><span>1 image</span><span>2000×2000</span></div></div>
    </div>
-  <div class="shot one"><figure class="pw" data-k="WED_1x1"><img loading="lazy" src="img/r25/WED_1x1.jpg" alt="Wednesday single square post"></figure></div>
+  <div class="shot one"><figure class="pw" data-k="WED_1x1"><img loading="lazy" src="img/r25/WED_1x1_v2.jpg" alt="Wednesday single square post"></figure></div>
  </div></section>
 </section>
 
@@ -435,7 +435,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  const touch = matchMedia('(hover: none)').matches;
 
  // Each design has a key per version, so pins stay on the version they were made on: WED_01 (first), r3_WED_01, r5_WED_01. Newest first. dir: image folder when it differs from the id. days: posts that version covers; other posts fall back to the next older version. files: image names that replace the default one.
- const VERS = [{ id: '', dir: 'r25', name: 'Dec 28', files: {} }];
+ const VERS = [{ id: '', dir: 'r25', name: 'Dec 28', files: {'WED_01':'WED_01_v2','WED_02':'WED_02_v2','WED_03':'WED_03_v2','WED_04':'WED_04_v2','WED_single_4x5':'WED_single_4x5_v2','WED_4x5_01':'WED_4x5_01_v2','WED_4x5_02':'WED_4x5_02_v2','WED_4x5_03':'WED_4x5_03_v2','WED_4x5_04':'WED_4x5_04_v2','WED_4x5_05':'WED_4x5_05_v2','WED_1x1':'WED_1x1_v2'} }];
  let ver = VERS[0].id;
  const oneVer = document.body.classList.contains('one-ver');
  const verOf = k => VERS.find(v => v.id && k.startsWith(v.id + '_')) || VERS[VERS.length - 1];
